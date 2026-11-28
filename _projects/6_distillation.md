@@ -10,7 +10,6 @@ context: AI Data Analysis, joint undergraduate–graduate course
 role: Literature survey and presentation slides (team project, no reimplementation)
 outcome:
   - A+
-highlight: A+
 stack: [Google Colab, LeNet, MNIST]
 materials:
   - label: MNIST demo notebook (Colab)

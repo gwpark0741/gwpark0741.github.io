@@ -10,7 +10,7 @@ context: CAU × Sogang University Data Hackathon
 role: Insight discovery and network modeling
 outcome:
   - Excellence Award
-highlight: Excellence Award
+highlight: [Excellence Award]
 stack: [Python, pandas, LightGBM, scikit-learn, Weighted PageRank]
 materials:
   - label: Hackathon slides (PDF, Korean)
