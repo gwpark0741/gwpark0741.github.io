@@ -65,12 +65,12 @@ Current sound generation models have three limits.
   <figcaption>One agentic workflow from video analysis to sound planning, generation, and editing.</figcaption>
 </figure>
 
-| Step             | What it does                                                                                                                                                                                                                                                                                                                                  |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Video analysis   | Splits the video into scenes and samples key frames (at least one every 2 seconds). A VLM lists the sound-making objects, SAM 3 tracks them, and changes in their masks (appearing, overlapping, moving) become event candidates. Everything is stored in a form the agents can query.                                                        |
-| Agents           | Agents read scene, visual, and object information only through tools, and keep querying nearby frames until they have enough evidence. Four workers run in parallel on a shared memory. Before adding an event, each one checks whether the same sound already has a track and reuses it, so a sound stays consistent across the whole video. |
-| Model routing    | Action sounds that must match motion go to video-to-audio (HunyuanVideo-Foley). Background sound and music go to text-to-audio (ElevenLabs). Speech goes to text-to-speech.                                                                                                                                                                   |
-| Timeline editing | Users can play each track, add or remove events, move timing, and edit a description to regenerate one sound.                                                                                                                                                                                                                                 |
+| Step             | What it does                                                                                                                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Video analysis   | Splits the video into scenes and samples key frames (at least one every 2 seconds). A VLM lists the sound-making objects, SAM 3 tracks them, and changes in their masks (appearing, overlapping, moving) become event candidates. Everything is stored in a form the agents can query.                                |
+| Agents           | Agents read scene, visual, and object information only through tools and query nearby frames until they have enough evidence. Four workers run in parallel on a shared memory. Before adding an event, each checks whether the sound already has a track and reuses it, so a sound stays consistent across the video. |
+| Model routing    | Action sounds that must match motion go to video-to-audio (HunyuanVideo-Foley). Background sound and music go to text-to-audio (ElevenLabs). Speech goes to text-to-speech.                                                                                                                                           |
+| Timeline editing | Users can play each track, add or remove events, move timing, and edit a description to regenerate one sound.                                                                                                                                                                                                         |
 
 <figure>
   <img src="{{ '/assets/img/projects/soundpilot_s4.jpg' | relative_url }}" alt="Sound design agent system">
@@ -149,6 +149,6 @@ The first version produced multi-track sound metadata (track, source, type, even
 
 ## Limits and next steps
 
-There is no standard metric for multi-track sound yet, so evaluation is mostly qualitative, and VLM outputs still vary between runs.
+Multi-track sound has no standard metric yet, so evaluation is mostly qualitative. VLM outputs vary between runs.
 
-Next steps are a quantitative and human evaluation protocol and more deterministic analysis to reduce reliance on the VLM.
+Next: a quantitative and human evaluation protocol, and more deterministic analysis with less reliance on the VLM.

@@ -31,13 +31,13 @@ materials:
 
 ## Problem
 
-The task was to predict whether a US domestic flight arrives 15 or more minutes late, from about 146,000 flights (2018–2022). Instead of treating each flight on its own, I asked how delays move through the airport network: which airports start delays, and which ones collect them.
+The task was to predict whether a US domestic flight arrives 15 or more minutes late, from about 146,000 flights (2018–2022). I looked at how delays move through the airport network, finding which airports start delays and which collect them.
 
 ## Approach
 
 ### Delays build up during the day
 
-From 5 a.m. on, early departures are delayed least, and the delay rate climbs through the day to about 25% in the evening. This suggested two different roles: airports that push delays out in the morning, and airports where delays pile up by evening.
+Early departures from 5 a.m. are delayed least. The delay rate climbs through the day to about 25% in the evening. So some airports push delays out in the morning, and others collect them by evening.
 
 <figure>
   <img src="{{ '/assets/img/projects/airport_hourly.jpg' | relative_url }}" alt="Delay rate by departure and arrival hour" style="max-width: 640px;">
@@ -46,7 +46,7 @@ From 5 a.m. on, early departures are delayed least, and the delay rate climbs th
 
 ### Busier is not always later
 
-We scored congestion as the number of departures and arrivals at an airport in a given hour. Average arrival delay rises from 4.4 minutes in the least congested fifth to 15.8 minutes in the fourth, but drops slightly in the most congested fifth. The airports in that top group (ATL, DFW, ORD, LAX, and others) delayed less than expected, which points to their operational maturity rather than congestion alone.
+We scored congestion as the number of departures and arrivals at an airport in a given hour. Average arrival delay rises from 4.4 minutes in the least congested fifth to 15.8 minutes in the fourth, but drops slightly in the most congested fifth. The airports in that top group (ATL, DFW, ORD, LAX, and others) delayed less than expected, which we attribute to their operational maturity.
 
 <figure>
   <img src="{{ '/assets/img/projects/airport_congestion.jpg' | relative_url }}" alt="Average arrival delay by congestion quantile">
@@ -73,7 +73,7 @@ We scored congestion as the number of departures and arrivals at an airport in a
 ## Results
 
 - Large hubs carry the most risk in both graphs (DEN, DFW, ORD, ATL, CLT).
-- **Propagators:** big hubs that scatter flights from the center (DEN, DFW, MIA), and leisure airports such as St. Thomas, Eagle County, and Honolulu. These look quiet, but return trips with families and heavy baggage seem to start delays.
+- **Propagators:** big hubs that scatter flights from the center (DEN, DFW, MIA), and leisure airports such as St. Thomas, Eagle County, and Honolulu. Return trips with families and heavy baggage are the likely cause.
 - **Accumulators:** mostly eastern airports, where many afternoon flights arrive as final destinations because of time zones.
 - The same hub can play a different role at different times of day, which a single per-airport delay rate hides.
 
@@ -82,7 +82,7 @@ We scored congestion as the number of departures and arrivals at an airport in a
   <figcaption>Each dot is an airport. Red: top 10 propagators. Blue: top 10 accumulators. Gray: the other 382 airports.</figcaption>
 </figure>
 
-The delay classifier itself (LightGBM on flight, time, and airline features) stayed weak: ROC-AUC 0.657 on a 20% hold-out, with very low recall for delayed flights. The network view was where the useful findings came from.
+The delay classifier (LightGBM on flight, time, and airline features) reached ROC-AUC 0.657 on a 20% hold-out, with very low recall for delayed flights.
 
 ### Recommendations
 

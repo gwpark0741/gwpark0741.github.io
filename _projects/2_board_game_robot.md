@@ -7,7 +7,7 @@ img: /assets/img/projects/2_board_game_robot.jpg
 category: research
 period: Sep 2026 – present
 context: Creative Convergence Research Program (Sogang University), KRW 1.2M funding
-role: Team lead; hardware design, 3D printing, calibration, and teleoperation (a teammate builds the simulation)
+role: Team lead; hardware design, 3D printing, calibration, and teleoperation. A teammate builds the simulation.
 outcome:
   - In progress
 highlight: In progress
@@ -63,7 +63,7 @@ I designed the full parts list and wiring before ordering, comparing an overseas
 
 - **Leader and follower arms.** The follower uses high-reduction (1:345) servos on all six joints for holding torque. The leader, which a person moves by hand, mixes gear ratios per joint (1:345, 1:191, 1:147) so it stays light to move.
 - **Cameras.** A top camera on the official mount and a wrist camera, both through a powered USB hub.
-- **Tactile sensing.** Two FSR402 force sensors on the inner faces of the gripper. Each forms a voltage divider with a 10 kΩ resistor, read by an ESP32 on two ADC pins and sent to the PC. I checked the ESP32 ADC range in advance, since accuracy drops above about 2.45 V.
+- **Tactile sensing.** Two FSR402 force sensors on the inner faces of the gripper. Each forms a voltage divider with a 10 kΩ resistor, read by an ESP32 on two ADC pins and sent to the PC. ESP32 ADC accuracy drops above about 2.45 V, so I checked the range in advance.
 - **Power and data.** Separate motor power for each arm, and one USB hub for both motor controllers, both cameras, and the ESP32.
 
 <figure>
@@ -78,7 +78,7 @@ I designed the full parts list and wiring before ordering, comparing an overseas
 
 ### 3D printing
 
-I 3D-printed the structural parts of both arms. The workflow was: download the parts from the official [SO-101 repository](https://github.com/TheRobotStudio/SO-ARM100), arrange them on build plates in Bambu Studio (three plates for the follower and three for the leader), slice them, and print on a Bambu Lab A1 mini in eSUN PLA+ (0.4 mm nozzle, 0.2 mm layers, 15% infill, 2 walls).
+I 3D-printed the structural parts of both arms. I took the parts from the official [SO-101 repository](https://github.com/TheRobotStudio/SO-ARM100), laid them out on three build plates per arm in Bambu Studio, and printed them on a Bambu Lab A1 mini in eSUN PLA+ (0.4 mm nozzle, 0.2 mm layers, 15% infill, 2 walls).
 
 <figure>
   <img src="{{ '/assets/img/projects/robot_print_plates.jpg' | relative_url }}" alt="Print plates for the follower and leader arms">
@@ -92,13 +92,13 @@ I 3D-printed the structural parts of both arms. The workflow was: download the p
   <figcaption>Printing one of the arm plates (Nov 2026).</figcaption>
 </figure>
 
-Once both arms were calibrated, I tested teleoperation: moving the leader by hand makes the follower copy the motion in real time. This is how the demonstrations for the VLA will be recorded.
+After calibrating both arms, I tested teleoperation. The follower copies the leader in real time as I move it by hand. The VLA demonstrations will be recorded this way.
 
 <figure>
   <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/robot_teleop_poster.jpg' | relative_url }}" style="max-width: 340px;">
     <source src="{{ '/assets/video/so101-teleop.mp4' | relative_url }}" type="video/mp4">
   </video>
-  <figcaption>Teleoperation test (Nov 2026): the follower arm (back) follows the leader arm (front) moved by hand.</figcaption>
+  <figcaption>Teleoperation test (Nov 2026). The follower (back) follows the leader (front).</figcaption>
 </figure>
 
 ### Assembly
@@ -117,22 +117,22 @@ I assembled both arms from the printed parts and the servos. The servos are wire
 
 ### Simulation
 
-The simulation is built by a teammate. We compared simulators against six questions: does it ship an SO-101 model, does it save data in LeRobot format (so it can feed VLA training directly), can a leader arm drive it for extra demonstrations, does it run on a 24 GB RTX A5000, how hard is it to add a chess board and pieces, and has anyone done sim-to-real with it.
+A teammate builds the simulation. We compared simulators on six points: an SO-101 model, LeRobot-format data output, leader-arm teleoperation, running on a 24 GB RTX A5000, ease of adding a chess board and pieces, and prior sim-to-real work.
 
-We chose [LeIsaac](https://lightwheelai.github.io/leisaac/), an Isaac Lab extension for SO-101. It includes the follower arm, accepts a leader arm (or keyboard, gamepad) for teleoperation, converts recorded HDF5 demonstrations to LeRobot format, and can generate data automatically without a human operator. The chess environment is built on top of it: the board is generated in code (64 squares, adjustable size) and the pieces are low-poly USD models reused from the SO101-Chess repository. It renders on the A5000 server with the top and wrist cameras.
+We chose [LeIsaac](https://lightwheelai.github.io/leisaac/), an Isaac Lab extension for SO-101. It includes the follower arm, takes teleoperation from a leader arm, keyboard, or gamepad, converts recorded HDF5 demonstrations to LeRobot format, and can generate data without a human operator. The chess environment is built on top of it. The board is generated in code (64 squares, adjustable size), and the pieces are low-poly USD models from the SO101-Chess repository. It renders on the A5000 server with the top and wrist cameras.
 
 <figure>
   <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/leisaac_chess_poster.jpg' | relative_url }}" style="max-width: 640px;">
     <source src="{{ '/assets/video/leisaac-chess.mp4' | relative_url }}" type="video/mp4">
   </video>
-  <figcaption>Our chess environment: wrist camera (left) and top camera (right). The arm only waves its joints to check that rendering works; this is not a learned policy.</figcaption>
+  <figcaption>Our chess environment, wrist camera (left) and top camera (right). The arm runs a rendering test motion, not a learned policy.</figcaption>
 </figure>
 
 <figure>
   <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/leisaac_pickorange_poster.jpg' | relative_url }}" style="max-width: 640px;">
     <source src="{{ '/assets/video/leisaac-pickorange.mp4' | relative_url }}" type="video/mp4">
   </video>
-  <figcaption>LeIsaac's built-in kitchen example (PickOrange), run on the same server, with the same test motion.</figcaption>
+  <figcaption>LeIsaac's built-in PickOrange kitchen example on the same server, same test motion.</figcaption>
 </figure>
 
 <figure>
@@ -142,27 +142,27 @@ We chose [LeIsaac](https://lightwheelai.github.io/leisaac/), an Isaac Lab extens
 
 <figure>
   <img src="{{ '/assets/img/projects/robot_isaaclab.jpg' | relative_url }}" alt="Parallel RL environments in Isaac Lab" style="max-width: 560px;">
-  <figcaption>Parallel reinforcement learning environments in Isaac Lab, the setup we plan to use for the RL stage.</figcaption>
+  <figcaption>Parallel RL environments in Isaac Lab, planned for the RL stage.</figcaption>
 </figure>
 
 ## Progress
 
-Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works (Nov 2026) and the simulation environment is running; next is swapping in a camera-mount gripper and starting data collection. This page will be updated as the work progresses.
+Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works (Nov 2026) and the simulation environment is running. Next is a camera-mount gripper, then data collection.
 
 ### Troubleshooting: teleoperation kept cutting out
 
-**Symptom.** With the first teleoperation tests, the follower arm was weak and the connection kept dropping, each time with a warning beep.
+**Symptom.** In the first teleoperation tests, the follower was weak and the connection kept dropping with a warning beep.
 
 **Diagnosis.**
 
 1. The follower's servos are 12 V, but I was powering it from a 5 V / 5 A adapter.
-2. I measured the supply voltage while operating the arm. It stayed at only 4–5 V instead of 12 V.
-3. So the weak torque and the dropouts came from undervoltage, not from software or calibration.
+2. Under load, the measured supply voltage stayed at 4–5 V.
+3. The weak torque and dropouts came from undervoltage.
 
-**Fix.** I bought a 12 V / 5 A adapter and connected it to the follower. Teleoperation then ran without dropouts.
+**Fix.** I switched the follower to a 12 V / 5 A adapter. Teleoperation then ran without dropouts.
 
-**Lesson.** Check the rated voltage of each arm's servos against its supply before debugging software, and measure the voltage under load, not just at idle.
+**Lesson.** Check servo voltage ratings against the supply before debugging software, and measure under load.
 
 ## Next steps
 
-The stock gripper has no place for the wrist camera. I am replacing the follower's gripper with a camera-integrated version and printing it on the A1 mini. After that, the wrist camera goes on and the arm is ready to record demonstrations.
+The stock gripper has no wrist-camera mount. I am printing a camera-integrated gripper for the follower on the A1 mini. Then the wrist camera goes on and the arm is ready to record demonstrations.

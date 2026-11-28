@@ -28,7 +28,7 @@ materials:
 
 ## Problem
 
-An AI home-training coach: the user films a squat from the front or the side, and the system scores each rep with feedback.
+An AI home-training coach. The user films a squat from the front or the side, and the system scores each rep and gives feedback.
 
 - **Side view:** neutral spine, heels on the ground, range of motion
 - **Front view:** head and gaze alignment, knee alignment
@@ -37,13 +37,13 @@ An AI home-training coach: the user films a squat from the front or the side, an
 
 ### Data and preprocessing
 
-We used the AI Hub fitness posture dataset, which has body keypoint coordinates from five cameras with true/false labels for each form condition.
+We used the AI Hub fitness posture dataset: body keypoints from five cameras, with true/false labels for each form condition.
 
 <figure>
   <img src="{{ '/assets/img/projects/squat_s4.jpg' | relative_url }}" alt="Dataset overview">
 </figure>
 
-Each video was split into reps (top, lowest point, top), keypoints were turned into joint angles, and every rep was interpolated and smoothed to the same 64 frames so the models get a fixed-length input.
+We split each video into reps (top, lowest point, top), converted keypoints to joint angles, and resampled and smoothed every rep to 64 frames.
 
 <figure>
   <img src="{{ '/assets/img/projects/squat_s9.jpg' | relative_url }}" alt="Rep separation">
@@ -65,7 +65,7 @@ We compared XGBoost and Random Forest baselines on per-frame features, an LSTM o
 
 ### Making it work on real user videos
 
-The training videos were clean, but phone videos are not. In side views, the far leg is often hidden behind the near one, so MediaPipe loses the far knee and the angle cannot be computed. I built the test environment that runs the whole pipeline on a user's video. When one knee is barely visible (MediaPipe visibility below 0.6), the angle of the visible knee is used in its place, so every frame still has a knee angle.
+I built the test environment that runs the whole pipeline on a user's video. In side-view phone videos, the far leg is often hidden, so MediaPipe loses the far knee. When a knee's visibility drops below 0.6, the pipeline uses the visible knee's angle instead.
 
 <figure>
   <img src="{{ '/assets/img/projects/squat_s20.jpg' | relative_url }}" alt="Test pipeline from user video to feedback">
@@ -78,7 +78,7 @@ The training videos were clean, but phone videos are not. In side views, the far
 
 ## Results
 
-On labelled validation reps, the models were close and none won everywhere (F1 by criterion):
+F1 on validation reps, by criterion. No model was best on every criterion.
 
 | Criterion                 | LSTM | XGBoost | Random Forest |
 | ------------------------- | ---- | ------- | ------------- |
@@ -88,9 +88,9 @@ On labelled validation reps, the models were close and none won everywhere (F1 b
 | Head alignment (front)    | 0.70 | 0.68    | 0.71          |
 | Knee alignment (front)    | 0.89 | 0.92    | 0.92          |
 
-The XGBoost and Random Forest numbers come from the team's benchmark slide. The LSTM's ROC-AUC was 0.81–0.95 on the side criteria and 0.95 on knee alignment (330 validation reps per view). VideoMAE was evaluated on the four dataset labels only (ROC-AUC 0.70–0.97) and was not used in the demo.
+The LSTM's ROC-AUC was 0.81–0.95 on the side criteria and 0.95 on knee alignment (330 validation reps per view). VideoMAE reached 0.70–0.97 ROC-AUC on the four dataset labels and was not used in the demo.
 
-On two real user videos, the demo score (100 minus the predicted fault probability, averaged over reps) showed the LSTM scoring spine and head more steadily and leniently than XGBoost, and more strictly on heel contact, since small shaking that lasts over time looks like "not grounded" to a sequence model. Range of motion and knee alignment scored about 99 for both.
+On two real user videos, we compared demo scores (100 minus the predicted fault probability, averaged over reps). The LSTM scored spine and head more steadily and leniently than XGBoost, and heel contact more strictly, because sustained small shaking reads as "not grounded" to a sequence model. Both scored about 99 on range of motion and knee alignment.
 
 <figure>
   <img src="{{ '/assets/img/projects/squat_s25.jpg' | relative_url }}" alt="XGBoost versus LSTM scores per criterion">
