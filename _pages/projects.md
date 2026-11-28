@@ -54,7 +54,7 @@ display_categories: [research, coursework]
         </div>
         <p class="proj-desc">{{ project.description }}</p>
         <div class="proj-foot">
-          {% if project.highlight %}<span class="proj-badge">{{ project.highlight }}</span>{% endif %}
+          {% for h in project.highlight %}<span class="proj-badge">{{ h }}</span>{% endfor %}
           {% if project.context %}<span>{{ project.context }}</span>{% endif %}
         </div>
       </div>
