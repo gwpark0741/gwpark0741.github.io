@@ -10,7 +10,7 @@ context: Capstone Design
 role: Problem definition and pipeline design; built the web editor, the FastAPI backend, separation planning, model routing and mixing, and the TTS server (team of four)
 outcome:
   - Gold Prize (1st place), Sogang Capstone Design Competition, June 2026
-  - Sponsor Company Award (Elice Group), AI·SW-Centered University Excellent Project Competition, as Sogang's representative (18 of 60 teams reached the finals)
+  - Sponsor Company Award (Elice Group), AI·SW-Centered University Excellent Project Competition, as Sogang's representative
   - KCC 2026 paper, accepted, first author
 highlight: Gold Prize
 stack: [Python, LangChain / LangGraph, FastAPI, PyTorch, React, TypeScript, Gemini, SAM 3, HunyuanVideo-Foley, ElevenLabs]
