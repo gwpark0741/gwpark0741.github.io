@@ -14,12 +14,14 @@ highlight: A+
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
 
+{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
+
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
   {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
   {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
-  {% if page.materials %}<tr><th>Materials</th><td>{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</td></tr>{% endif %}
+  {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 
 ## Problem

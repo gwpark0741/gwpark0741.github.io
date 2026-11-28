@@ -7,10 +7,11 @@ img: /assets/img/projects/2_board_game_robot.jpg
 category: research
 period: Sep 2026 – present
 context: Creative Convergence Research Program (Sogang University), KRW 1.2M funding
-role: Team lead
+role: Team lead; hardware design, 3D printing, calibration, and teleoperation (a teammate builds the simulation)
 outcome:
   - In progress
 highlight: In progress
+stack: [SO-101, LeRobot, π0.5 / OpenVLA (candidates), Isaac Sim, Isaac Lab, LeIsaac, ESP32, FSR402]
 materials:
   - label: SO-101 parts (official repository)
     url: https://github.com/TheRobotStudio/SO-ARM100
@@ -22,12 +23,14 @@ materials:
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
 
+{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
+
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
   {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
   {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
-  {% if page.materials %}<tr><th>Materials</th><td>{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</td></tr>{% endif %}
+  {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 
 ## Problem
@@ -49,7 +52,7 @@ A board game is also a good first test for an assistive robot. The space is fixe
 2. **Sensing.** A top camera sees the whole board and calibrates coordinates. A wrist camera guides the approach. Tactile sensors on the gripper check the grasp and detect drops.
 3. **Simulation.** Rebuild the arm, board, and pieces at real scale in Isaac Sim.
 4. **Data.** Record teleoperated demonstrations: language command, camera video, joint state, gripper state, and action.
-5. **Learning.** Fine-tune a pretrained vision-language-action model on the demonstrations, then improve it with RL in Isaac Lab. The reward is staged: approach, grasp, lift, move, place.
+5. **Learning.** Fine-tune a pretrained vision-language-action model (candidates: π0.5 and OpenVLA) on the demonstrations, then improve it with RL in Isaac Lab. The reward is staged: approach, grasp, lift, move, place.
 6. **Sim-to-real.** Run on the real arm, log failures, collect more real data, and tune simulation parameters.
 7. **Voice interface.** Speech to text, then the VLA, with a rule check for illegal moves.
 8. **Evaluation.** Grasp, placement, and full-task success rates, time per move, positions not seen in training, and user feedback.
@@ -75,7 +78,7 @@ I designed the full parts list and wiring before ordering, comparing an overseas
 
 ### 3D printing
 
-The structural parts of both arms are 3D-printed. The workflow was: download the parts from the official [SO-101 repository](https://github.com/TheRobotStudio/SO-ARM100), arrange them on build plates in Bambu Studio (three plates for the follower and three for the leader), slice them, and print on a Bambu Lab A1 mini in eSUN PLA+ (0.4 mm nozzle, 0.2 mm layers, 15% infill, 2 walls).
+I 3D-printed the structural parts of both arms. The workflow was: download the parts from the official [SO-101 repository](https://github.com/TheRobotStudio/SO-ARM100), arrange them on build plates in Bambu Studio (three plates for the follower and three for the leader), slice them, and print on a Bambu Lab A1 mini in eSUN PLA+ (0.4 mm nozzle, 0.2 mm layers, 15% infill, 2 walls).
 
 <figure>
   <img src="{{ '/assets/img/projects/robot_print_plates.jpg' | relative_url }}" alt="Print plates for the follower and leader arms">
@@ -114,9 +117,9 @@ I assembled both arms from the printed parts and the servos. The servos are wire
 
 ### Simulation
 
-I compared simulators for this project against six questions: does it ship an SO-101 model, does it save data in LeRobot format (so it can feed VLA training directly), can a leader arm drive it for extra demonstrations, does it run on a 24 GB RTX A5000, how hard is it to add a chess board and pieces, and has anyone done sim-to-real with it.
+The simulation is built by a teammate. We compared simulators against six questions: does it ship an SO-101 model, does it save data in LeRobot format (so it can feed VLA training directly), can a leader arm drive it for extra demonstrations, does it run on a 24 GB RTX A5000, how hard is it to add a chess board and pieces, and has anyone done sim-to-real with it.
 
-I chose [LeIsaac](https://lightwheelai.github.io/leisaac/), an Isaac Lab extension for SO-101. It includes the follower arm, accepts a leader arm (or keyboard, gamepad) for teleoperation, converts recorded HDF5 demonstrations to LeRobot format, and can generate data automatically without a human operator. The chess environment is built on top of it: the board is generated in code (64 squares, adjustable size) and the pieces are low-poly USD models reused from the SO101-Chess repository. It renders on the A5000 server with the top and wrist cameras.
+We chose [LeIsaac](https://lightwheelai.github.io/leisaac/), an Isaac Lab extension for SO-101. It includes the follower arm, accepts a leader arm (or keyboard, gamepad) for teleoperation, converts recorded HDF5 demonstrations to LeRobot format, and can generate data automatically without a human operator. The chess environment is built on top of it: the board is generated in code (64 squares, adjustable size) and the pieces are low-poly USD models reused from the SO101-Chess repository. It renders on the A5000 server with the top and wrist cameras.
 
 <figure>
   <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/leisaac_chess_poster.jpg' | relative_url }}" style="max-width: 640px;">

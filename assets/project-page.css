@@ -74,6 +74,41 @@
   white-space: nowrap;
 }
 
+/* Material links: one row of pill buttons under the description */
+.post article p.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+}
+.post article p.project-links a {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+.post article p.project-links a:hover,
+.post article p.project-links a:focus-visible {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+}
+
+/* Stack row: small neutral chips */
+.post article table.project-info td.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.post article table.project-info td.project-stack span {
+  padding: 0.05rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  background: color-mix(in srgb, var(--global-text-color) 7%, transparent);
+}
+
 /* Figures and media */
 .post article figure {
   margin: 1.5rem 0;

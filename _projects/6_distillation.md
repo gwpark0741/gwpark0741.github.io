@@ -7,23 +7,28 @@ img: /assets/img/projects/6_distillation.jpg
 category: coursework
 period: Fall 2025
 context: AI Data Analysis, joint undergraduate–graduate course
-role: Team project
+role: Literature survey and presentation slides (team project); the methods were studied, not reimplemented
 outcome:
   - A+
 highlight: A+
+stack: [Google Colab, LeNet, MNIST]
 materials:
+  - label: MNIST demo notebook (Colab)
+    url: https://colab.research.google.com/drive/1zF8_eYHX8gUTp2Eqkvkb0vfVnzymraoG?usp=sharing
   - label: Course presentation (PDF, Korean)
     url: /assets/slides/dataset-distillation.pdf
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
 
+{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
+
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
   {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
   {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
-  {% if page.materials %}<tr><th>Materials</th><td>{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</td></tr>{% endif %}
+  {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 
 ## Problem

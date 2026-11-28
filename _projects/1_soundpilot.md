@@ -7,13 +7,16 @@ img: /assets/img/projects/1_soundpilot.jpg
 category: research
 period: Spring 2026
 context: Capstone Design
-role: Problem definition and agent pipeline design
+role: Problem definition and pipeline design; built the web editor, the FastAPI backend, separation planning, model routing and mixing, and the TTS server (team of four)
 outcome:
   - Gold Prize (1st place), Sogang Capstone Design Competition, June 2026
   - Sponsor Company Award (Elice Group), AI·SW-Centered University Excellent Project Competition, as Sogang's representative (18 of 60 teams reached the finals)
   - KCC 2026 paper, accepted, first author
 highlight: Gold Prize
+stack: [Python, LangChain / LangGraph, FastAPI, PyTorch, React, TypeScript, Gemini, SAM 3, HunyuanVideo-Foley, ElevenLabs]
 materials:
+  - label: Code (GitHub)
+    url: https://github.com/gwpark0741/soundpilot
   - label: KCC 2026 paper (DBpia)
     url: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030
   - label: AI·SW competition slides (PDF, Korean)
@@ -26,12 +29,14 @@ materials:
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
 
+{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
+
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
   {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
   {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
-  {% if page.materials %}<tr><th>Materials</th><td>{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</td></tr>{% endif %}
+  {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 
 ## Problem

@@ -12,16 +12,22 @@ outcome:
   - In progress
   - Two related KSC 2026 papers, both accepted
 highlight: In progress
+stack: [Python, LangGraph, FastAPI, PyTorch, vLLM, React, TypeScript, Docker, SAM Audio, Gemini, Qwen]
+materials:
+  - label: Code (GitHub)
+    url: https://github.com/capstone-audissey-fall-2026/audyssey
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
+
+{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
 
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
   {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
   {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
-  {% if page.materials %}<tr><th>Materials</th><td>{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</td></tr>{% endif %}
+  {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 
 A five-person team project, still in progress. This page covers my parts only. I set the designs, reviewed and approved the results, and implemented them with AI coding agents (Claude Code).
@@ -90,7 +96,7 @@ In one demo run on a 9.8-second animated fight clip, the Planner proposed 5 sour
 | Small local model alone (Qwen2.5-3B)                                                       | 0.553          |
 | Final: decision model (H2O-Lightning-4B) plus Qwen2.5-3B for values, plus a rule guardrail | 0.906          |
 
-The final setup answers in 81 ms (median, local vLLM, hardware not recorded) and scored 0.846 on the held-out test set. Gemini scores higher (0.975 or more on dev) but takes about 2.5 seconds per reply. The evaluation set has 238 requests written by Claude, Codex, and Gemini, 30 of which a person checked. Conditions: 73 dev requests, 5 runs each, split by request template, 95% interval about 0.15 wide, so 0.892 and 0.906 are not statistically different. The demo uses Gemini to fill in values, so these scores are for the research setup, not for the demo.
+The final setup scored 0.846 on the held-out test set. Its median reply time was 81 ms on dev and 94 ms on test (local vLLM, hardware not recorded). Gemini scores higher (0.975 or more on dev) but takes about 2.5 seconds per reply. The evaluation set has 238 requests written by Claude, Codex, and Gemini, 30 of which a person checked. Conditions: 73 dev requests, 5 runs each, split by request template, 95% interval about 0.15 wide, so 0.892 and 0.906 are not statistically different. The demo uses Gemini to fill in values, so these scores are for the research setup, not for the demo.
 
 ## Related papers
 
