@@ -12,7 +12,7 @@ outcome:
   - Gold Prize (1st place), Sogang Capstone Design Competition, June 2026
   - Sponsor Company Award (Elice Group), AI·SW-Centered University Excellent Project Competition, as Sogang's representative
   - KCC 2026 paper, accepted, first author
-highlight: [Gold Prize, KCC 2026]
+highlight: [Capstone Gold Prize, AI·SW Sponsor Award, KCC 2026]
 stack: [Python, LangChain / LangGraph, FastAPI, PyTorch, React, TypeScript, Gemini, SAM 3, HunyuanVideo-Foley, ElevenLabs]
 materials:
   - label: Code (GitHub)
