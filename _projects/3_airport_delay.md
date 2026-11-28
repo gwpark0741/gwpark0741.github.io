@@ -72,6 +72,8 @@ We scored congestion as the number of departures and arrivals at an airport in a
 
 ## Results
 
+The delay classifier (LightGBM on flight, time, and airline features) reached ROC-AUC 0.657 on a 20% hold-out, with very low recall for delayed flights.
+
 - Large hubs carry the most risk in both graphs (DEN, DFW, ORD, ATL, CLT).
 - **Propagators:** big hubs that scatter flights from the center (DEN, DFW, MIA), and leisure airports such as St. Thomas, Eagle County, and Honolulu. Return trips with families and heavy baggage are the likely cause.
 - **Accumulators:** mostly eastern airports, where many afternoon flights arrive as final destinations because of time zones.
@@ -81,8 +83,6 @@ We scored congestion as the number of departures and arrivals at an airport in a
   <img src="{{ '/assets/img/projects/airport_roles.jpg' | relative_url }}" alt="Propagator versus accumulator scatter plot" style="max-width: 560px;">
   <figcaption>Each dot is an airport. Red: top 10 propagators. Blue: top 10 accumulators. Gray: the other 382 airports.</figcaption>
 </figure>
-
-The delay classifier (LightGBM on flight, time, and airline features) reached ROC-AUC 0.657 on a 20% hold-out, with very low recall for delayed flights.
 
 ### Recommendations
 

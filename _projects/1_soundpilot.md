@@ -125,6 +125,12 @@ The first version produced multi-track sound metadata (track, source, type, even
   <figcaption>(A) A commercial service splits the same sound into a new track at every cut. (B) Our registry keeps it on one track.</figcaption>
 </figure>
 
+## Limits and next steps
+
+Multi-track sound has no standard metric yet, so evaluation is mostly qualitative. VLM outputs vary between runs.
+
+Next: a quantitative and human evaluation protocol, and more deterministic analysis with less reliance on the VLM.
+
 ## Photos
 
 <figure>
@@ -146,9 +152,3 @@ The first version produced multi-track sound metadata (track, source, type, even
   <img src="{{ '/assets/img/projects/soundpilot_capstone_certificate.jpg' | relative_url }}" alt="Gold Prize certificate from the Sogang Capstone Design Competition" style="max-width: 420px;">
   <figcaption>Gold Prize certificate, Sogang Capstone Design Competition (June 11, 2026).</figcaption>
 </figure>
-
-## Limits and next steps
-
-Multi-track sound has no standard metric yet, so evaluation is mostly qualitative. VLM outputs vary between runs.
-
-Next: a quantitative and human evaluation protocol, and more deterministic analysis with less reliance on the VLM.

@@ -1,17 +1,16 @@
 ---
 layout: page
 title: Audyssey
-description: A multi-track agent that splits a video's audio into one track per sound source, generates missing sounds on request, and edits each track from a text command. In progress; related to two KSC 2026 papers.
+description: A multi-track agent that splits a video's audio into one track per sound source, generates missing sounds on request, and edits each track from a text command. Related to two KSC 2026 papers.
 importance: 2
 img: /assets/img/projects/audyssey_tracks.jpg
 category: research
 period: Fall 2026 – present
 context: Capstone Design
-role: System architecture and integration, Planner/Validator, Router, integration of the in-house generation model
+role: System architecture and integration, Planner/Validator, Router, integration of the in-house generation model (team of five; I set the designs and reviewed the results, implemented with Claude Code)
 outcome:
-  - In progress
   - Two related KSC 2026 papers, both accepted
-highlight: In progress
+highlight: KSC 2026 ×2
 stack: [Python, LangGraph, FastAPI, PyTorch, vLLM, React, TypeScript, Docker, SAM Audio, Gemini, Qwen]
 materials:
   - label: Code (GitHub)
@@ -30,13 +29,13 @@ materials:
   {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 
-A five-person team project, in progress. For my parts, I set the designs, reviewed and approved the results, and implemented them with AI coding agents (Claude Code).
-
 ## Problem
 
-Video-to-audio models return one mixed track, so one sound cannot be turned down or fixed on its own. Audyssey takes a video of up to 30 seconds, separates its audio into one track per sound source, generates sounds the video lacks on request, and exports the edited video and per-track audio. A silent video gets generated sound only, without speech.
+Video-to-audio models return one mixed track, so one sound cannot be turned down or fixed on its own.
 
 ## Approach
+
+Audyssey takes a video of up to 30 seconds, separates its audio into one track per sound source, generates sounds the video lacks on request, and exports the edited video and per-track audio. A silent video gets generated sound only, without speech.
 
 ### Pipeline
 
@@ -57,11 +56,11 @@ Video-to-audio models return one mixed track, so one sound cannot be turned down
 | Planner   | Reads the video and its audio (Gemini, 2 frames per second) and lists the sound sources with a type, a description, and time spans.                                                                   |
 | Validator | A second model (Qwen3-VL-8B, video only, 5 frames per second) checks each source against the video and rejects those with no evidence. Only rejected sources are planned again, for at most 2 rounds. |
 | Separator | Splits one source out of the original audio with SAM Audio, ranking several candidates per sound.                                                                                                     |
-| Generator | Generates sounds not in the video from the video and a text description, using our team's in-house generation model (paper in preparation).                                                           |
+| Generator | Generates sounds not in the video from the video and a text description, using our team's in-house generation model.                                                                                  |
 | Reviewer  | Scores each separated track with the SAM Audio Judge, and each generated track with a CLAP-based margin. A track that misses the bar is retried up to 3 times.                                        |
 | Router    | Turns "bgm half as loud" into one of 8 edit commands, or asks back when the request is unclear or cannot be done.                                                                                     |
 
-I wrote the Planner and Validator (PRs #8, #28, #41), the Separator and Judge setup (#13, #18, #35), the Router (#38, #39), and the generation path that connects the in-house model to the pipeline (#23 to #25). I also built the server split, the Docker images, and the CI/CD.
+I wrote the Planner and Validator (PRs #8, #28, #41), the Separator and Judge setup (#13, #18, #35), and the Router (#38, #39). I also built the server split, the Docker images, and the CI/CD.
 
 ### Selective sound generation
 
