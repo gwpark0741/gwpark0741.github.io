@@ -113,16 +113,18 @@ On a 17.2-second sword fight, SoundPilot produced 7 tracks and 36 events, with e
 
 ### Earlier version: KCC 2026 paper
 
-The first version produced multi-track sound metadata (track, source, type, event type, timestamps, description) without the agent. A sound-source registry over the whole video kept repeated sounds on one track, where a commercial multi-track service split them at every cut.
+The first version produced multi-track sound metadata (track, source, type, event type, timestamps, description) without the agent. Its core is a sound-source registry built over the whole video, so repeated sounds from the same source merge into one track across cuts. Across 15 test videos, it extracted about 30 sound events per video and merged them into about 10 tracks.
 
-| Setup                | Events (mean) | Tracks (mean) |
-| -------------------- | ------------- | ------------- |
-| With the registry    | 72.7          | 19.7          |
-| Without the registry | 13.3          | 6.3           |
+An ablation on an animation clip (3 runs) compared the registry with merging tracks by description similarity alone. With the registry, the pipeline identified finer-grained events and gave more consistent results across runs.
+
+| Setup                               | Events (mean) | Tracks (mean) |
+| ----------------------------------- | ------------- | ------------- |
+| With the registry                   | 72.7 (σ 2.87) | 19.7 (σ 1.15) |
+| Description similarity, no registry | 13.3 (σ 3.51) | 6.3 (σ 1.53)  |
 
 <figure>
   <img src="{{ '/assets/img/projects/soundpilot_tracks.jpg' | relative_url }}" alt="Track fragmentation compared with our merged tracks" style="max-width: 640px;">
-  <figcaption>(A) A commercial service splits the same sound into a new track at every cut. (B) Our registry keeps it on one track.</figcaption>
+  <figcaption>(A) A commercial multi-track service (VARCO Sound) records each repeat of a sound as a separate event. (B) Our pipeline merges them into one track.</figcaption>
 </figure>
 
 ## Limits and next steps
