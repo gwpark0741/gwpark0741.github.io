@@ -1,9 +1,13 @@
 /*
   Project detail pages. Linked from every _projects/*.md.
-  Every page follows the same order: info sheet, Problem, Approach, Results (or Progress),
-  optional Photos / Related papers / References, then Limits and next steps.
+  Order: info sheet, Problem, Approach, Results (or Progress), optional Related papers,
+  Limits and next steps (or Next steps), then optional References and Photos.
   Colors come from the theme variables so light and dark modes both work.
 */
+.post {
+  /* muted text that still passes 4.5:1 in both themes */
+  --project-meta-color: color-mix(in srgb, var(--global-text-color) 60%, var(--global-bg-color));
+}
 .post-header .post-title {
   font-size: 2rem;
   font-weight: 600;
@@ -12,17 +16,17 @@
 .post-header .post-description {
   font-size: 1rem;
   line-height: 1.55;
-  max-width: 46rem;
-  color: var(--global-text-color-light);
+  max-width: 68ch;
+  color: var(--project-meta-color);
 }
 .post article {
-  font-size: 0.92rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 .post article p,
 .post article ul,
 .post article ol {
-  max-width: 46rem;
+  max-width: 68ch;
 }
 
 /* Section rhythm: each h2 opens a new block with a hairline above it */
@@ -70,7 +74,7 @@
 .post article table.project-info th {
   width: 6.5rem;
   font-weight: 500;
-  color: var(--global-text-color-light);
+  color: var(--project-meta-color);
   white-space: nowrap;
 }
 
@@ -125,8 +129,8 @@
   margin-top: 0.5rem;
   font-size: 0.8rem;
   line-height: 1.5;
-  color: var(--global-text-color-light);
-  max-width: 46rem;
+  color: var(--project-meta-color);
+  max-width: 68ch;
 }
 
 /* Content tables (pipeline steps, scores) */
@@ -165,11 +169,5 @@
   }
   .post article table.project-info tr:first-child th {
     border-top: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .post article * {
-    transition: none !important;
   }
 }

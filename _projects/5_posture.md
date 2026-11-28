@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Squat Form Assessment
-description: Scores each squat rep from a phone video on five form criteria. Compared XGBoost, Random Forest, an LSTM, and a video ViT; the LSTM reached 0.81–0.95 ROC-AUC on validation reps.
+description: Scores each squat rep from a phone video on five form criteria. Compared XGBoost, Random Forest, an LSTM, and a video ViT; no model was best on every criterion.
 importance: 5
 img: /assets/img/projects/5_posture.jpg
 category: research
@@ -41,12 +41,14 @@ We used the AI Hub fitness posture dataset: body keypoints from five cameras, wi
 
 <figure>
   <img src="{{ '/assets/img/projects/squat_s4.jpg' | relative_url }}" alt="Dataset overview">
+  <figcaption>AI Hub fitness posture dataset: body keypoints from five cameras with true/false labels per form condition.</figcaption>
 </figure>
 
 We split each video into reps (top, lowest point, top), converted keypoints to joint angles, and resampled and smoothed every rep to 64 frames.
 
 <figure>
   <img src="{{ '/assets/img/projects/squat_s9.jpg' | relative_url }}" alt="Rep separation">
+  <figcaption>Each video split into reps: top, lowest point, top.</figcaption>
 </figure>
 
 <figure>
@@ -74,6 +76,7 @@ I built the test environment that runs the whole pipeline on a user's video. In 
 
 <figure>
   <img src="{{ '/assets/img/projects/squat_s19.jpg' | relative_url }}" alt="Occlusion handling">
+  <figcaption>When one knee is barely visible, the visible knee's angle is used in its place.</figcaption>
 </figure>
 
 ## Results
@@ -94,6 +97,7 @@ On two real user videos, we compared demo scores (100 minus the predicted fault 
 
 <figure>
   <img src="{{ '/assets/img/projects/squat_s25.jpg' | relative_url }}" alt="XGBoost versus LSTM scores per criterion">
+  <figcaption>Demo scores per criterion on two user videos, XGBoost versus LSTM.</figcaption>
 </figure>
 
 <figure>
@@ -101,6 +105,6 @@ On two real user videos, we compared demo scores (100 minus the predicted fault 
   <figcaption>Why the models differ, and the proposed fix: remove noise in preprocessing and tune the tolerance threshold.</figcaption>
 </figure>
 
-## Limits and next steps
+## Next steps
 
-Next steps: choose the model per criterion, try an ensemble, and retrain the deep models as more data becomes available.
+Choose the model per criterion, try an ensemble, and retrain the deep models as more data becomes available.

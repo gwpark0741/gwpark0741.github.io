@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Diffusion-Based Dataset Distillation
-description: Ten synthetic images train MNIST to 88.7% accuracy. Compared trajectory matching with diffusion-based distillation.
+description: A study of trajectory matching versus diffusion-based dataset distillation, with an MNIST demo where ten distilled images (Wang et al., 2018) train a LeNet to 88.7% accuracy.
 importance: 7
 img: /assets/img/projects/6_distillation.jpg
 category: coursework
@@ -55,12 +55,14 @@ The inner loop trains the student on the synthetic images. The outer loop update
 
 <figure>
   <img src="{{ '/assets/img/projects/distill_s8.jpg' | relative_url }}" alt="Inner and outer loop of trajectory matching">
+  <figcaption>Inner loop trains the student on synthetic images; outer loop updates the images.</figcaption>
 </figure>
 
 ### Where trajectory matching breaks down
 
 <figure>
   <img src="{{ '/assets/img/projects/distill_s9.jpg' | relative_url }}" alt="Limits of trajectory matching">
+  <figcaption>Limits of trajectory matching: architecture dependence, compute cost, complex data.</figcaption>
 </figure>
 
 - **Architecture dependence:** the images imitate one model's trajectory, so they are biased toward that model.
@@ -73,6 +75,7 @@ Diffusion-based methods such as D4M use a pretrained latent diffusion model. The
 
 <figure>
   <img src="{{ '/assets/img/projects/distill_s10.jpg' | relative_url }}" alt="Diffusion-based distillation pipeline">
+  <figcaption>Encode to latents, pick prototypes per class with k-means, decode with the diffusion model.</figcaption>
 </figure>
 
 <figure>
@@ -82,6 +85,7 @@ Diffusion-based methods such as D4M use a pretrained latent diffusion model. The
 
 <figure>
   <img src="{{ '/assets/img/projects/distill_s12.jpg' | relative_url }}" alt="Comparison of the two approaches">
+  <figcaption>Trajectory matching versus diffusion-based distillation.</figcaption>
 </figure>
 
 ## Results
@@ -95,6 +99,7 @@ We built a live MNIST demo with the original dataset distillation code and disti
 
 <figure>
   <img src="{{ '/assets/img/projects/distill_compare.jpg' | relative_url }}" alt="Original MNIST versus ten distilled images">
+  <figcaption>60,000 original MNIST images versus the ten distilled images.</figcaption>
 </figure>
 
 Starting from a random network (8.25% test accuracy), three gradient steps on these ten images raised accuracy to **88.66%** on the 10,000 test images in under a second. That is about 90% of what training on all 60,000 images reaches, with 6,000 times less data.

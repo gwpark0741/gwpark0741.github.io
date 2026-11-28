@@ -1,16 +1,13 @@
 ---
 layout: page
 title: Assistive Board-Game Robot
-description: SO-101 arm with cameras and tactile sensing that moves pieces for players with limited hand mobility. In progress.
+description: SO-101 arm with cameras and tactile sensing that moves pieces for players with limited hand mobility.
 importance: 3
 img: /assets/img/projects/2_board_game_robot.jpg
 category: research
 period: Sep 2026 – present
 context: Creative Convergence Research Program (Sogang University), KRW 1.2M funding
 role: Team lead; hardware design, 3D printing, calibration, and teleoperation. A teammate builds the simulation.
-outcome:
-  - In progress
-highlight: In progress
 stack: [SO-101, LeRobot, π0.5 / OpenVLA (candidates), Isaac Sim, Isaac Lab, LeIsaac, ESP32, FSR402]
 materials:
   - label: SO-101 parts (official repository)
@@ -92,15 +89,6 @@ I 3D-printed the structural parts of both arms. I took the parts from the offici
   <figcaption>Printing one of the arm plates (Nov 2026).</figcaption>
 </figure>
 
-After calibrating both arms, I tested teleoperation. The follower copies the leader in real time as I move it by hand. The VLA demonstrations will be recorded this way.
-
-<figure>
-  <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/robot_teleop_poster.jpg' | relative_url }}" style="max-width: 340px;">
-    <source src="{{ '/assets/video/so101-teleop.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <figcaption>Teleoperation test (Nov 2026). The follower (back) follows the leader (front).</figcaption>
-</figure>
-
 ### Assembly
 
 I assembled both arms from the printed parts and the servos. The servos are wired in a daisy chain per arm, and each arm connects to the PC through the powered USB hub.
@@ -113,6 +101,17 @@ I assembled both arms from the printed parts and the servos. The servos are wire
 <figure>
   <img src="{{ '/assets/img/projects/robot_assembled.jpg' | relative_url }}" alt="Assembled leader and follower arms" style="max-width: 560px;">
   <figcaption>The assembled leader and follower arms, connected to the PC through the USB hub (Nov 2026).</figcaption>
+</figure>
+
+### Teleoperation
+
+After calibrating both arms, I tested teleoperation. The follower copies the leader in real time as I move it by hand. The VLA demonstrations will be recorded this way.
+
+<figure>
+  <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/robot_teleop_poster.jpg' | relative_url }}" style="max-width: 340px;">
+    <source src="{{ '/assets/video/so101-teleop.mp4' | relative_url }}" type="video/mp4">
+  </video>
+  <figcaption>Teleoperation test (Nov 2026). The follower (back) follows the leader (front).</figcaption>
 </figure>
 
 ### Simulation
@@ -147,7 +146,7 @@ We chose [LeIsaac](https://lightwheelai.github.io/leisaac/), an Isaac Lab extens
 
 ## Progress
 
-Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works (Nov 2026) and the simulation environment is running. Next is a camera-mount gripper, then data collection.
+Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works (Nov 2026) and the simulation environment is running.
 
 ### Troubleshooting: teleoperation kept cutting out
 
