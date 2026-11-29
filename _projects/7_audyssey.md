@@ -7,7 +7,7 @@ img: /assets/img/projects/audyssey_tracks.jpg
 category: research
 period: Fall 2026 – present
 context: Capstone Design
-role: System architecture and integration, Planner/Validator, Router, integration of the in-house generation model (team of five; I set the designs and reviewed the results)
+role: System architecture and integration, Planner/Validator, Router, integration of the in-house generation model (team of five)
 outcome:
   - Two related KSC 2026 papers, both accepted
 highlight: [KSC 2026 ×2]
