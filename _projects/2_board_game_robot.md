@@ -7,8 +7,8 @@ img: /assets/img/projects/2_board_game_robot.jpg
 category: research
 period: Sep 2026 – present
 context: Creative Convergence Research Program (Sogang University), KRW 1.2M funding
-role: Team lead; hardware design, 3D printing, calibration, and teleoperation. A teammate builds the simulation.
-stack: [SO-101, LeRobot, π0.5 / OpenVLA (candidates), Isaac Sim, Isaac Lab, LeIsaac, ESP32, FSR402]
+role: Team lead; hardware design, 3D printing, calibration, teleoperation, and the VLA training pipeline in MuJoCo. A teammate builds the Isaac Sim environment.
+stack: [SO-101, LeRobot, π0.5, MuJoCo, Docker, Isaac Sim, Isaac Lab, LeIsaac, ESP32, FSR402]
 materials:
   - label: SO-101 parts (official repository)
     url: https://github.com/TheRobotStudio/SO-ARM100
@@ -171,9 +171,60 @@ We chose [LeIsaac](https://lightwheelai.github.io/leisaac/), an Isaac Lab extens
   <figcaption>Parallel RL environments in Isaac Lab, planned for the RL stage.</figcaption>
 </figure>
 
+### VLA training in simulation
+
+Before collecting real demonstrations, I reproduced a published VLA training pipeline for SO-101 chess in MuJoCo on an A100 server. The simulator, scripted expert, data conversion, evaluation script, and success criteria come from [embryo_lab_chess_so101](https://github.com/qalby-tech/embryo_lab_chess_so101) (qalby-tech). I wrote the run scripts, the dataset checks, the Docker image, and the π0.5 training and evaluation setup.
+
+| Step          | What happens                                                                                                                                                                                                      | Source     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Generate data | The scripted expert moves the piece in 8 parallel processes. Board material, piece size, lighting, colors, board position (±10 mm), and start pose (±0.1 rad) are randomized. Recorded at 30 Hz, stored at 10 Hz. | embryo_lab |
+| Check data    | Episode counts and lengths, instructions, joint ranges, start-pose spread, and the action–state gap are checked before training.                                                                                  | Mine       |
+| Train         | Full fine-tune of π0.5 (vision, language, and action expert) with LeRobot.                                                                                                                                        | Mine       |
+| Evaluate      | The policy runs the task to the end (closed loop). Success: piece within 11 mm of the target square center, still standing, no other piece touched.                                                               | embryo_lab |
+
+<figure>
+  <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/mujoco_grid_poster.jpg' | relative_url }}">
+    <source src="{{ '/assets/video/mujoco-rung0-grid.mp4' | relative_url }}" type="video/mp4">
+  </video>
+  <figcaption>Six training scenes from the top camera. The instruction is "pick up the piece on e2 and place it on e4"; board, table, lighting, and labels change per scene.</figcaption>
+</figure>
+
+<figure>
+  <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/mujoco_top_wrist_poster.jpg' | relative_url }}">
+    <source src="{{ '/assets/video/mujoco-top-wrist.mp4' | relative_url }}" type="video/mp4">
+  </video>
+  <figcaption>One scene from the top camera (left) and the wrist camera (right). These are the two images the model sees.</figcaption>
+</figure>
+
+The model takes the two camera images, the instruction, and the six joint states, and outputs the next 3 seconds of joint targets (30 steps at 10 Hz).
+
+| Setting       | Value                                                                                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Data          | One move (e2 to e4), 300 demonstrations, 21,728 frames                                                                                                                        |
+| Model         | π0.5 (`lerobot/pi05_base`), full fine-tune                                                                                                                                    |
+| Training      | 12,000 steps at batch 8 (about 4.4 epochs), learning rate 2.5e-5 with cosine decay, quantile normalization, bf16                                                              |
+| Hardware      | One A100 80GB, in Docker                                                                                                                                                      |
+| Reference run | embryo_lab's MolmoAct2 (LoRA) on the same move, data size, epochs, and evaluator reached 16/16 (12/16 without target interpolation). The model and data randomization differ. |
+
+Generating the 300 demonstrations took 19 minutes, and the expert succeeded on all 300. Training runs at about 1.2 seconds per step and uses about 39 GiB of GPU memory.
+
+#### What I fixed before training
+
+- **Normalization was clipping the joint states.** π0.5 turns each joint state into one of 256 bins and writes it into the prompt as text (`State: 117 255 216 19 122 255;`). With mean–std normalization, 16–46% of the state values per joint fell outside the bin range and collapsed onto the edge bins. Switching to π0.5's default quantile normalization brought this to 0%.
+- **Camera randomization broke the reproduction.** In the first test data, the top camera sat low beside the board and a pillar blocked the view. The current embryo_lab code also randomizes the camera, but the reference run predates that feature. I matched commit dates against the experiment log and fixed the camera to the original position.
+- **One pip install switched torch to the wrong CUDA build.** The LeRobot install replaced the CUDA 12.8 torch with a CUDA 13 build that the server driver does not support. The scripted expert runs on CPU, so nothing looked wrong until the pre-training GPU check failed. I rewrote the Dockerfile to install torch once with the right build, and the image shrank from 38 GB to 14.5 GB.
+- **Same steps, different exposure.** My first plan used batch 32, which shows the data four times as often as the reference run in the same 12,000 steps. I switched to batch 8 to match the reference at about 4.4 epochs.
+
+<figure>
+  <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/mujoco_occluded_poster.jpg' | relative_url }}">
+    <source src="{{ '/assets/video/mujoco-occluded-camera.mp4' | relative_url }}" type="video/mp4">
+  </video>
+  <figcaption>The first test data: camera randomization placed the top camera (left) behind a pillar.</figcaption>
+</figure>
+
 ## Progress
 
-Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works with the wrist camera on (Nov 2026), and the simulation environment is running.
+Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works with the wrist camera on (Nov 2026), the Isaac Sim environment is running, and the first π0.5 training run in MuJoCo is being evaluated (Dec 2026).
 
 ### Troubleshooting: teleoperation kept cutting out
 
@@ -202,4 +253,4 @@ Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026
 
 ## Next steps
 
-Mount the top camera above the board, fix the board, camera, and arm positions, and start recording demonstrations.
+Evaluate the π0.5 checkpoints in MuJoCo. Mount the top camera above the board, fix the board, camera, and arm positions, and start recording real demonstrations.
