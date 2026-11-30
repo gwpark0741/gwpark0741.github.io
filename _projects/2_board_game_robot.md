@@ -3,7 +3,7 @@ layout: page
 title: Assistive Board-Game Robot
 description: SO-101 arm with cameras and tactile sensing that moves pieces for players with limited hand mobility.
 importance: 3
-img: /assets/img/projects/2_board_game_robot.jpg
+img: /assets/img/projects/2_board_game_robot_arms.jpg
 category: research
 period: Sep 2026 – present
 context: Creative Convergence Research Program (Sogang University), KRW 1.2M funding
@@ -159,16 +159,6 @@ We chose [LeIsaac](https://lightwheelai.github.io/leisaac/), an Isaac Lab extens
     <source src="{{ '/assets/video/leisaac-pickorange.mp4' | relative_url }}" type="video/mp4">
   </video>
   <figcaption>LeIsaac's built-in PickOrange kitchen example on the same server, same test motion.</figcaption>
-</figure>
-
-<figure>
-  <img src="{{ '/assets/img/projects/robot_isaacsim.jpg' | relative_url }}" alt="SO-101 in Isaac Sim" style="max-width: 560px;">
-  <figcaption>The SO-101 asset loaded in Isaac Sim.</figcaption>
-</figure>
-
-<figure>
-  <img src="{{ '/assets/img/projects/robot_isaaclab.jpg' | relative_url }}" alt="Parallel RL environments in Isaac Lab" style="max-width: 560px;">
-  <figcaption>Parallel RL environments in Isaac Lab, planned for the RL stage.</figcaption>
 </figure>
 
 ### VLA training in simulation
