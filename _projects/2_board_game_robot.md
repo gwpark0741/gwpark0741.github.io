@@ -125,6 +125,20 @@ I mounted the wrist camera on the follower and plugged it into the same USB hub 
   <figcaption>The follower with the wrist camera mounted, wired through the USB hub (Nov 2026).</figcaption>
 </figure>
 
+<figure>
+  <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/robot_wristcam_demo_poster.jpg' | relative_url }}" style="max-width: 340px;">
+    <source src="{{ '/assets/video/so101-wristcam-demo.mp4' | relative_url }}" type="video/mp4">
+  </video>
+  <figcaption>Teleoperation with the wrist camera on: the follower reaches for and grips a small object (Dec 2026).</figcaption>
+</figure>
+
+<figure>
+  <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/robot_rerun_poster.jpg' | relative_url }}">
+    <source src="{{ '/assets/video/so101-rerun.mp4' | relative_url }}" type="video/mp4">
+  </video>
+  <figcaption>Rerun during teleoperation: the wrist camera feed, the follower's joint positions (observation), and the leader's commands (action).</figcaption>
+</figure>
+
 ### Simulation
 
 A teammate builds the simulation. We compared simulators on six points: an SO-101 model, LeRobot-format data output, leader-arm teleoperation, running on a 24 GB RTX A5000, ease of adding a chess board and pieces, and prior sim-to-real work.
