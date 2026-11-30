@@ -16,6 +16,8 @@ materials:
     url: /assets/files/so101/BambuLabA1mini_Follower_SO101.3mf
   - label: Leader print file for A1 mini (3mf)
     url: /assets/files/so101/BambuLabA1mini_Leader_SO101.3mf
+  - label: Wrist-camera gripper print file for A1 mini (3mf)
+    url: /assets/files/so101/BambuLabA1mini_WristCam_Gripper_SO101.gcode.3mf
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
@@ -116,7 +118,14 @@ After calibrating both arms, I tested teleoperation. The follower copies the lea
 
 ### Wrist camera
 
-I mounted the wrist camera on the follower and plugged it into the same USB hub as both arms, so one cable goes to the laptop. Reassembling the wrist left the leader and follower about 90° apart in wrist roll, so I recalibrated both arms in the same reference pose. The camera records at 640×360 and 30 fps, and teleoperation with the camera on runs at about 30 Hz.
+The stock gripper has no place for a camera. I printed a replacement for the follower's wrist roll and fixed jaw with a built-in camera bracket, from the optional wrist-camera parts in the [SO-101 repository](https://github.com/TheRobotStudio/SO-ARM100). It took about 2 hours and 43 g of PLA on the A1 mini.
+
+<figure>
+  <img src="{{ '/assets/img/projects/robot_cam_gripper.jpg' | relative_url }}" alt="Wrist roll and fixed jaw with an integrated camera bracket, isometric and top views" style="max-width: 640px;">
+  <figcaption>The camera gripper part: isometric view (left) and top view (right). The bracket on the right holds the camera.</figcaption>
+</figure>
+
+I swapped it in for the stock part, mounted the camera on the bracket, and plugged the camera into the same USB hub as both arms, so one cable goes to the laptop. Reassembling the wrist left the leader and follower about 90° apart in wrist roll, so I recalibrated both arms in the same reference pose. The camera records at 640×360 and 30 fps, and teleoperation with the camera on runs at about 30 Hz.
 
 <figure>
   <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/robot_wristcam_poster.jpg' | relative_url }}" style="max-width: 340px;">
