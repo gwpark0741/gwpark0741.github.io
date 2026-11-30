@@ -125,6 +125,11 @@ I mounted the wrist camera on the follower and plugged it into the same USB hub 
   <figcaption>The follower with the wrist camera mounted, wired through the USB hub (Nov 2026).</figcaption>
 </figure>
 
+<figure>
+  <img src="{{ '/assets/img/projects/robot_rerun.jpg' | relative_url }}" alt="Rerun viewer showing the wrist camera feed and joint positions during teleoperation">
+  <figcaption>The wrist camera feed (left) and the follower's six joint positions (right) during teleoperation, in the Rerun viewer.</figcaption>
+</figure>
+
 ### Simulation
 
 A teammate builds the simulation. We compared simulators on six points: an SO-101 model, LeRobot-format data output, leader-arm teleoperation, running on a 24 GB RTX A5000, ease of adding a chess board and pieces, and prior sim-to-real work.
