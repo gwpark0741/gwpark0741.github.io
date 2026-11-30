@@ -59,7 +59,7 @@ A board game is also a good first test for an assistive robot. The space is fixe
 I designed the full parts list and wiring before ordering, comparing an overseas and a domestic bill of materials.
 
 - **Leader and follower arms.** The follower uses high-reduction (1:345) servos on all six joints for holding torque. The leader, which a person moves by hand, mixes gear ratios per joint (1:345, 1:191, 1:147) so it stays light to move.
-- **Cameras.** A top camera on the official mount and a wrist camera, both through a powered USB hub.
+- **Cameras.** A top camera (Intel RealSense D405) above the board and a wrist camera (Innomaker U20CAM-1080P) on the follower, both through a powered USB hub.
 - **Tactile sensing.** Two FSR402 force sensors on the inner faces of the gripper. Each forms a voltage divider with a 10 kΩ resistor, read by an ESP32 on two ADC pins and sent to the PC. ESP32 ADC accuracy drops above about 2.45 V, so I checked the range in advance.
 - **Power and data.** Separate motor power for each arm, and one USB hub for both motor controllers, both cameras, and the ESP32.
 
@@ -114,6 +114,17 @@ After calibrating both arms, I tested teleoperation. The follower copies the lea
   <figcaption>Teleoperation test (Nov 2026). The follower (back) follows the leader (front).</figcaption>
 </figure>
 
+### Wrist camera
+
+I mounted the wrist camera on the follower and plugged it into the same USB hub as both arms, so one cable goes to the laptop. Reassembling the wrist left the leader and follower about 90° apart in wrist roll, so I recalibrated both arms in the same reference pose. The camera records at 640×360 and 30 fps, and teleoperation with the camera on runs at about 30 Hz.
+
+<figure>
+  <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/robot_wristcam_poster.jpg' | relative_url }}" style="max-width: 340px;">
+    <source src="{{ '/assets/video/so101-wrist-camera.mp4' | relative_url }}" type="video/mp4">
+  </video>
+  <figcaption>The follower with the wrist camera mounted, wired through the USB hub (Nov 2026).</figcaption>
+</figure>
+
 ### Simulation
 
 A teammate builds the simulation. We compared simulators on six points: an SO-101 model, LeRobot-format data output, leader-arm teleoperation, running on a 24 GB RTX A5000, ease of adding a chess board and pieces, and prior sim-to-real work.
@@ -146,7 +157,7 @@ We chose [LeIsaac](https://lightwheelai.github.io/leisaac/), an Isaac Lab extens
 
 ## Progress
 
-Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works (Nov 2026) and the simulation environment is running.
+Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works with the wrist camera on (Nov 2026), and the simulation environment is running.
 
 ### Troubleshooting: teleoperation kept cutting out
 
@@ -162,6 +173,17 @@ Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026
 
 **Lesson.** Check servo voltage ratings against the supply before debugging software, and measure under load.
 
+### Troubleshooting: teleoperation froze with the camera on
+
+**Symptom.** With the wrist camera on, teleoperation stopped after a few minutes.
+
+**Diagnosis.**
+
+1. A video call app was using the same camera and changed its resolution, so the frames no longer matched the configured size.
+2. The live data viewer (Rerun) could not keep up with the camera stream and blocked the control loop.
+
+**Fix.** I moved the video call app to another camera, set the wrist camera to 640×360, and run teleoperation without the live viewer.
+
 ## Next steps
 
-The stock gripper has no wrist-camera mount. I am printing a camera-integrated gripper for the follower on the A1 mini. Then the wrist camera goes on and the arm is ready to record demonstrations.
+Mount the top camera above the board, fix the board, camera, and arm positions, and start recording demonstrations.
