@@ -127,7 +127,7 @@ I mounted the wrist camera on the follower and plugged it into the same USB hub 
 
 <figure>
   <img src="{{ '/assets/img/projects/robot_rerun.jpg' | relative_url }}" alt="Rerun viewer showing the wrist camera feed and joint positions during teleoperation">
-  <figcaption>The wrist camera feed (left) and the follower's six joint positions (right) during teleoperation, in the Rerun viewer.</figcaption>
+  <figcaption>Rerun during teleoperation: the wrist camera feed, the follower's joint positions (observation), and the leader's commands (action).</figcaption>
 </figure>
 
 ### Simulation
