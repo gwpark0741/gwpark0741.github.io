@@ -196,14 +196,14 @@ The model takes the two camera images, the instruction, and the six joint states
 | Hardware      | One A100 80GB, in Docker                                                                                                                                                      |
 | Reference run | embryo_lab's MolmoAct2 (LoRA) on the same move, data size, epochs, and evaluator reached 16/16 (12/16 without target interpolation). The model and data randomization differ. |
 
-Generating the 300 demonstrations took 19 minutes, and the expert succeeded on all 300. Training runs at about 1.2 seconds per step and uses about 39 GiB of GPU memory.
+Generating the 300 demonstrations took 19 minutes, and the expert succeeded on all 300. Training took 3 hours 55 minutes (1.17 seconds per step) and peaked at about 39 GiB of GPU memory.
 
 #### What I fixed before training
 
 - **Normalization was clipping the joint states.** π0.5 turns each joint state into one of 256 bins and writes it into the prompt as text (`State: 117 255 216 19 122 255;`). With mean–std normalization, 16–46% of the state values per joint fell outside the bin range and collapsed onto the edge bins. Switching to π0.5's default quantile normalization brought this to 0%.
 - **Camera randomization broke the reproduction.** In the first test data, the top camera sat low beside the board and a pillar blocked the view. The current embryo_lab code also randomizes the camera, but the reference run predates that feature. I matched commit dates against the experiment log and fixed the camera to the original position.
 - **One pip install switched torch to the wrong CUDA build.** The LeRobot install replaced the CUDA 12.8 torch with a CUDA 13 build that the server driver does not support. The scripted expert runs on CPU, so nothing looked wrong until the pre-training GPU check failed. I rewrote the Dockerfile to install torch once with the right build, and the image shrank from 38 GB to 14.5 GB.
-- **Same steps, different exposure.** My first plan used batch 32, which shows the data four times as often as the reference run in the same 12,000 steps. I switched to batch 8 to match the reference at about 4.4 epochs.
+- **Same steps, different exposure.** My first plan used batch 32, which shows the data four times as often as the reference run in the same 12,000 steps. I switched to batch 8 to match the reference at about 4.4 epochs, which also cut training from an estimated 12 hours to 3 hours 55 minutes.
 
 <figure>
   <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/img/projects/mujoco_occluded_poster.jpg' | relative_url }}">
@@ -212,9 +212,32 @@ Generating the 300 demonstrations took 19 minutes, and the expert succeeded on a
   <figcaption>The first test data: camera randomization placed the top camera (left) behind a pillar.</figcaption>
 </figure>
 
+#### Results
+
+Each checkpoint was evaluated 16 times under two layouts: randomized (board and start pose randomized as in the training data) and fixed (the reference run's layout). Each cell shows successes out of 16.
+
+| Checkpoint                  | Randomized layout         | Fixed layout              |
+| --------------------------- | ------------------------- | ------------------------- |
+| π0.5 before training (base) | 0/16 (median 64.9 mm)     | 0/16 (median 66.8 mm)     |
+| 3,000 steps                 | 6/16                      | 10/16                     |
+| 6,000 steps                 | 7/16                      | 6/16                      |
+| 9,000 steps                 | **13/16** (median 3.6 mm) | 13/16                     |
+| 12,000 steps                | 9/16                      | **14/16** (median 5.2 mm) |
+
+Sixteen runs are too few to rank checkpoints; 6,000 steps moves in opposite directions under the two layouts. I re-evaluated the 9,000-step checkpoint 96 times per layout (seeds 100, 200, 300, 400 × 24).
+
+| 9,000 steps, 96 runs       | Randomized layout       | Fixed layout            |
+| -------------------------- | ----------------------- | ----------------------- |
+| Run the full 30-step chunk | **63/96 (66%)**, 5.5 mm | **75/96 (78%)**, 5.2 mm |
+| Re-plan every 5 steps      | 51/96 (53%), 8.1 mm     | 62/96 (65%), 6.3 mm     |
+
+- The base model never succeeded, so all of the success comes from fine-tuning.
+- At 12,000 steps on the fixed layout, π0.5 reached 14/16, against 16/16 for the reference MolmoAct2 run (12/16 without target interpolation).
+- Re-planning every 5 steps made things worse. With matched seeds on the fixed layout, 23 episodes succeeded only with 30-step chunks and 10 only with 5-step re-planning (sign test p = 0.035; p = 0.088 on the randomized layout). Toppled pieces rose from 11 to 20. In the embryo_lab log, re-planning helped only on captures, not on simple moves.
+
 ## Progress
 
-Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works with the wrist camera on (Nov 2026), the Isaac Sim environment is running, and the first π0.5 training run in MuJoCo is being evaluated (Dec 2026).
+Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026). Teleoperation works with the wrist camera on (Nov 2026), the Isaac Sim environment is running, and the first π0.5 run in MuJoCo succeeds on 75 of 96 fixed-layout trials (Dec 2026).
 
 ### Troubleshooting: teleoperation kept cutting out
 
@@ -243,4 +266,4 @@ Parts ordered (Oct 2026), arm parts 3D-printed and both arms assembled (Nov 2026
 
 ## Next steps
 
-Evaluate the π0.5 checkpoints in MuJoCo. Mount the top camera above the board, fix the board, camera, and arm positions, and start recording real demonstrations.
+Mount the top camera above the board, fix the board, camera, and arm positions, and start recording real demonstrations.
