@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Audyssey
-description: A multi-track agent that splits a video's audio into one track per sound source, generates missing sounds on request, and edits each track from a text command. Related to two KSC 2026 papers.
+description: A multi-track agent that splits a video's audio into one track per sound source, generates missing sounds on request, and edits each track from a text command. Capstone Top Excellence Award (2nd place), two related KSC 2026 papers.
 importance: 2
 img: /assets/img/projects/audyssey_tracks.jpg
 category: research
@@ -9,8 +9,9 @@ period: Fall 2026 – present
 context: Capstone Design
 role: System architecture and integration, Planner/Validator, Router, integration of the in-house generation model (team of five)
 outcome:
+  - Top Excellence Award (2nd place), Sogang Capstone Design Competition, Fall 2026, KRW 1M prize
   - Two related KSC 2026 papers, both accepted
-highlight: [KSC 2026 ×2]
+highlight: [Capstone Top Excellence Award, KSC 2026 ×2]
 stack: [Python, LangGraph, FastAPI, PyTorch, vLLM, React, TypeScript, Docker, SAM Audio, Gemini, Qwen]
 materials:
   - label: Code (GitHub)

@@ -75,6 +75,7 @@ cv:
         date: Fall 2026 – present
         highlights:
           - "Capstone Design team project. Led the pipeline architecture and the split between the app server and the GPU tools server; wrote the Planner and cross-model Validator, the Router that turns text into edit commands (macro-F1 0.906 on the dev set), and the integration of an in-house generation model built to raise selectivity (paper in preparation). Designed and reviewed the work and implemented it with AI coding agents"
+          - "Top Excellence Award (2nd place) at the Sogang Capstone Design Competition (KRW 1M prize)"
       - name: SoundPilot — Sound Design Agent for Multi-Track Audio
         date: Spring 2026
         highlights:
@@ -104,6 +105,8 @@ cv:
         highlights:
           - "AI Data Analysis, joint undergraduate–graduate course (A+). Built a live MNIST demo with the original method's code and released distilled images (ten images train a LeNet to 88.7%), and compared trajectory matching with diffusion-based distillation (D4M)"
     Honors:
+      - label: Fall 2026
+        details: Sogang Capstone Design Competition — Top Excellence Award (2nd place), KRW 1M prize
       - label: Nov 2026
         details: AI·SW-Centered University Excellent Project Competition — Sponsor Company Award (Elice Group); Main Award Finalist as Sogang's representative
       - label: Spring 2026
