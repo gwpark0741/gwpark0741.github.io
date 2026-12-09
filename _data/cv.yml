@@ -81,7 +81,7 @@ cv:
         highlights:
           - "Capstone Design project. Defined the problem and designed the agent pipeline: scene split, VLM object identification, SAM 3 tracking, tool-calling agents on a shared sound timeline, and routing to video-to-audio, text-to-audio, and text-to-speech models"
           - "Measured run-to-run variance of VLM cut detection and replaced it with a deterministic detector for stable results"
-          - "Gold Prize (1st place) at the Sogang Capstone Design Competition; KCC 2026 accepted (first author); Sponsor Company Award (Elice Group) at the AI·SW-Centered University Excellent Project Competition"
+          - "Gold Prize (1st place) at the Sogang Capstone Design Competition (KRW 1M prize); KCC 2026 accepted (first author); Sponsor Company Award (Elice Group) at the AI·SW-Centered University Excellent Project Competition (KRW 500K prize)"
       - name: Assistive Board-Game Robot (in progress)
         date: Sep 2026 – present
         highlights:
@@ -108,9 +108,9 @@ cv:
       - label: Fall 2026
         details: Sogang Capstone Design Competition — Top Excellence Award (2nd place), KRW 1M prize
       - label: Nov 2026
-        details: AI·SW-Centered University Excellent Project Competition — Sponsor Company Award (Elice Group); Main Award Finalist as Sogang's representative
+        details: AI·SW-Centered University Excellent Project Competition — Sponsor Company Award (Elice Group), KRW 500K prize; Main Award Finalist as Sogang's representative
       - label: Spring 2026
-        details: Sogang Capstone Design Competition — Gold Prize (1st place)
+        details: Sogang Capstone Design Competition — Gold Prize (1st place), KRW 1M prize
       - label: Fall 2025
         details: Presidential Award for Academic Excellence, Sogang University
       - label: Nov 2025
