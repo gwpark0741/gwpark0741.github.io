@@ -10,6 +10,8 @@ context: Creative Convergence Research Program (Sogang University), KRW 1.2M fun
 role: Team lead; hardware design, 3D printing, calibration, teleoperation, and the VLA training pipeline in MuJoCo. A teammate builds the Isaac Sim environment.
 stack: [SO-101, LeRobot, π0.5, MuJoCo, Docker, Isaac Sim, Isaac Lab, LeIsaac, ESP32, FSR402]
 materials:
+  - label: Code (GitHub)
+    url: https://github.com/team-sunota/boardgame-assist-arm
   - label: SO-101 parts (official repository)
     url: https://github.com/TheRobotStudio/SO-ARM100
   - label: Follower print file for A1 mini (3mf)
