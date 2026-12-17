@@ -46,20 +46,15 @@ My research is driven by a simple question: how can we make models genuinely und
   .about-section h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.9rem; color: var(--about-accent); }
   .about-section h2::before { content: ""; width: 0.2rem; height: 1rem; border-radius: 0.1rem; background: var(--about-accent); }
   .about-section strong { font-weight: 400; }
-  .pub-list { margin: 0; padding-left: 1.25rem; }
-  .pub-list li { padding-left: 0.25rem; margin-bottom: 0.9rem; }
+  .pub-list { margin: 0; padding-inline-start: 1.25rem; }
+  .pub-list li { padding-inline-start: 0.25rem; margin-bottom: 0.9rem; }
   .pub-list li::marker { color: var(--about-accent); font-weight: 600; }
   .pub-title { font-size: 0.85rem; }
-  .pub-title .pub-tag { display: inline-block; margin-right: 0.4rem; vertical-align: 0.1em; }
   .pub-title a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
-  .pub-subhead { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.75; margin: 1.1rem 0 0.6rem; }
+  .pub-subhead { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.75; margin: 1.75rem 0 0.6rem; }
   .pub-authors { font-size: 0.75rem; opacity: 0.8; margin-top: 0.15rem; }
   .pub-authors strong { font-weight: 400; }
-  .pub-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
-  .pub-tag { font-size: 0.7rem; line-height: 1; padding: 0.3rem 0.5rem; border: 1px solid var(--about-accent); border-radius: 0.25rem; color: inherit; text-decoration: none; }
-  .pub-tag.primary { background: var(--about-accent); color: #fff; }
-  [data-theme="dark"] .pub-tag.primary { color: #0b1220; }
-  a.pub-tag:hover { background: var(--about-accent); color: #fff; }
+  .pub-tag { display: inline-block; min-width: 4.6rem; margin-inline-end: 0.5rem; padding: 0.25rem 0.45rem; border-radius: 0.25rem; font-size: 0.68rem; line-height: 1; text-align: center; vertical-align: 0.1em; letter-spacing: 0.02em; background: color-mix(in srgb, var(--about-accent) 8%, transparent); color: color-mix(in srgb, var(--about-accent) 75%, transparent); }
   .news-list { list-style: none; margin: 0; padding: 0; }
   .news-list li { display: flex; gap: 1rem; margin-bottom: 0.5rem; }
   .news-date { flex: none; width: 5.5rem; font-size: 0.75rem; opacity: 0.65; padding-top: 0.1rem; }
@@ -101,22 +96,22 @@ My research is driven by a simple question: how can we make models genuinely und
   <h2>Publications</h2>
   <ol class="pub-list">
     <li>
-      <div class="pub-title"><span class="pub-tag primary">ICLR 2027</span> SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors</div>
+      <div class="pub-title"><span class="pub-tag">ICLR 2027</span> SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors</div>
       <div class="pub-authors">HaeJun Yoo, Danni Shen, <strong>Gwangwoong Park</strong>, Doeun Jeong, Insung Lee, Taeyoung Jeong, Myoung-Wan Koo, Du-Seong Chang</div>
     </li>
   </ol>
   <h3 class="pub-subhead">Domestic Conferences</h3>
   <ol class="pub-list" start="2">
     <li>
-      <div class="pub-title"><span class="pub-tag primary">KSC 2026</span> Analyzing Exclusion-Query Conditioning in Audio Language Models and Improving It with Counterfactual Data Training</div>
+      <div class="pub-title"><span class="pub-tag">KSC 2026</span> Analyzing Exclusion-Query Conditioning in Audio Language Models and Improving It with Counterfactual Data Training</div>
       <div class="pub-authors"><strong>Gwangwoong Park</strong>, Doeun Jeong, Minjeong Kim, Yoonseok Oh, Youngwoo Cho, Du-Seong Chang</div>
     </li>
     <li>
-      <div class="pub-title"><span class="pub-tag primary">KSC 2026</span> Variation under Prompt Rewording in Text-Guided Audio Separation</div>
+      <div class="pub-title"><span class="pub-tag">KSC 2026</span> Variation under Prompt Rewording in Text-Guided Audio Separation</div>
       <div class="pub-authors">Doeun Jeong, <strong>Gwangwoong Park</strong>, Minjeong Kim, Youngwoo Cho, Yoonseok Oh, Du-Seong Chang</div>
     </li>
     <li>
-      <div class="pub-title"><span class="pub-tag primary">KCC 2026</span> <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</a></div>
+      <div class="pub-title"><span class="pub-tag">KCC 2026</span> <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</a></div>
       <div class="pub-authors"><strong>Gwangwoong Park</strong>, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang</div>
     </li>
   </ol>
