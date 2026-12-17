@@ -9,7 +9,7 @@ period: Fall 2026 – present
 context: Capstone Design
 role: System architecture and integration, Planner/Validator, Router, integration of the in-house generation model (team of five)
 outcome:
-  - Top Excellence Award (2nd place), Sogang Capstone Design Competition, Fall 2026, KRW 1M prize
+  - Top Excellence Award (2nd place), Sogang Capstone Design Competition, Fall 2026
   - Two related KSC 2026 papers, both accepted
 highlight: [Capstone Top Excellence Award, KSC 2026 ×2]
 stack: [Python, LangGraph, FastAPI, PyTorch, vLLM, React, TypeScript, Docker, SAM Audio, Gemini, Qwen]

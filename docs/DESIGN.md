@@ -33,12 +33,16 @@ CAPD, Berkeley Townsend Center, Dartmouth).
 - Metadata (dates, authors) is muted with `opacity: 0.7`, not a second color.
 - No filled boxes, pills, or badges.
 
+## Awards
+
+- Name, rank, competition, date. No prize amounts anywhere on the site or CV.
+
 ## Sections (home)
 
 Order: intro and photo, News, Publications, Awards, Education. Everything else (teaching, skills, experience) lives on the CV.
 
 - Section label: small uppercase sans in the accent color, no bar or rule.
-- News: date column, then one sentence. Four items show; the rest sit behind "Show more". Link the project page from award news; no prize amounts in News.
+- News: date column, then one sentence. Four items show; the rest sit behind "Show more". Link the project page from award news.
 - Publications: venue in the date column (`ICLR 2027`, acronym plus year), serif title, author line below with the owner's name in
   bold. No numbers, no thumbnails, no status words ("accepted"). Domestic papers sit under a "Domestic Conferences" subhead with
   English titles.
