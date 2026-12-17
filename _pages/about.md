@@ -50,6 +50,8 @@ My research is driven by a simple question: how can we make models genuinely und
   .pub-list li { padding-left: 0.25rem; margin-bottom: 0.9rem; }
   .pub-list li::marker { color: var(--about-accent); font-weight: 600; }
   .pub-title { font-size: 0.85rem; }
+  .pub-title a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+  .pub-subhead { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.75; margin: 1.1rem 0 0.6rem; }
   .pub-authors { font-size: 0.75rem; opacity: 0.8; margin-top: 0.15rem; }
   .pub-authors strong { font-weight: 400; }
   .pub-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
@@ -100,41 +102,25 @@ My research is driven by a simple question: how can we make models genuinely und
     <li>
       <div class="pub-title">SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors</div>
       <div class="pub-authors">HaeJun Yoo, Danni Shen, <strong>Gwangwoong Park</strong>, Doeun Jeong, Insung Lee, Taeyoung Jeong, Myoung-Wan Koo, Du-Seong Chang</div>
-      <div class="pub-tags">
-        <span class="pub-tag primary">ICLR 2027</span>
-        <span class="pub-tag">International Conference on Learning Representations</span>
-        <span class="pub-tag">Accepted</span>
-        <a class="pub-tag" href="https://openreview.net/forum?id=edU3ZjQloh" target="_blank" rel="noopener">OpenReview ↗</a>
-        <a class="pub-tag" href="https://sel-foley.github.io/" target="_blank" rel="noopener">Project page ↗</a>
-      </div>
+      <div class="pub-tags"><span class="pub-tag primary">ICLR 2027</span></div>
+    </li>
+  </ol>
+  <h3 class="pub-subhead">Domestic Conferences</h3>
+  <ol class="pub-list" start="2">
+    <li>
+      <div class="pub-title">Analyzing Exclusion-Query Conditioning in Audio Language Models and Improving It with Counterfactual Data Training</div>
+      <div class="pub-authors"><strong>Gwangwoong Park</strong>, Doeun Jeong, Minjeong Kim, Yoonseok Oh, Youngwoo Cho, Du-Seong Chang</div>
+      <div class="pub-tags"><span class="pub-tag primary">KSC 2026</span></div>
     </li>
     <li>
-      <div class="pub-title">오디오 언어모델의 제외형 질문 조건 반영 분석과 반사실적 데이터 학습을 통한 개선</div>
-      <div class="pub-authors"><strong>박광웅</strong>, 정도은, 김민정, 오윤석, 조영우, 장두성</div>
-      <div class="pub-tags">
-        <span class="pub-tag primary">KSC 2026</span>
-        <span class="pub-tag">한국정보과학회 한국소프트웨어종합학술대회</span>
-        <span class="pub-tag">채택</span>
-      </div>
+      <div class="pub-title">Variation under Prompt Rewording in Text-Guided Audio Separation</div>
+      <div class="pub-authors">Doeun Jeong, <strong>Gwangwoong Park</strong>, Minjeong Kim, Youngwoo Cho, Yoonseok Oh, Du-Seong Chang</div>
+      <div class="pub-tags"><span class="pub-tag primary">KSC 2026</span></div>
     </li>
     <li>
-      <div class="pub-title">텍스트 기반 음원 분리 모델에서 입력 문장 교체에 따른 출력 변화 분석</div>
-      <div class="pub-authors">정도은, <strong>박광웅</strong>, 김민정, 조영우, 오윤석, 장두성</div>
-      <div class="pub-tags">
-        <span class="pub-tag primary">KSC 2026</span>
-        <span class="pub-tag">한국정보과학회 한국소프트웨어종합학술대회</span>
-        <span class="pub-tag">채택</span>
-      </div>
-    </li>
-    <li>
-      <div class="pub-title">비전 언어 모델(VLM) 기반 계층적 비디오 분석을 통한 멀티트랙 사운드 메타데이터 생성 파이프라인 개발</div>
-      <div class="pub-authors"><strong>박광웅</strong>, 조영우, 차수환, 최재원, 장두성</div>
-      <div class="pub-tags">
-        <span class="pub-tag primary">KCC 2026</span>
-        <span class="pub-tag">한국정보과학회 한국컴퓨터종합학술대회</span>
-        <span class="pub-tag">pp. 2466–2468</span>
-        <a class="pub-tag" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">DBpia ↗</a>
-      </div>
+      <div class="pub-title"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</a></div>
+      <div class="pub-authors"><strong>Gwangwoong Park</strong>, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang</div>
+      <div class="pub-tags"><span class="pub-tag primary">KCC 2026</span></div>
     </li>
   </ol>
 </section>
