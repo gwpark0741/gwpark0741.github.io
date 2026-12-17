@@ -103,7 +103,6 @@ My research is driven by a simple question: how can we make models genuinely und
       <div class="pub-tags">
         <span class="pub-tag primary">ICLR 2027</span>
         <span class="pub-tag">International Conference on Learning Representations</span>
-        <span class="pub-tag">Accepted</span>
         <a class="pub-tag" href="https://openreview.net/forum?id=edU3ZjQloh" target="_blank" rel="noopener">OpenReview ↗</a>
         <a class="pub-tag" href="https://sel-foley.github.io/" target="_blank" rel="noopener">Project page ↗</a>
       </div>
@@ -114,7 +113,6 @@ My research is driven by a simple question: how can we make models genuinely und
       <div class="pub-tags">
         <span class="pub-tag primary">KSC 2026</span>
         <span class="pub-tag">한국정보과학회 한국소프트웨어종합학술대회</span>
-        <span class="pub-tag">채택</span>
       </div>
     </li>
     <li>
@@ -123,7 +121,6 @@ My research is driven by a simple question: how can we make models genuinely und
       <div class="pub-tags">
         <span class="pub-tag primary">KSC 2026</span>
         <span class="pub-tag">한국정보과학회 한국소프트웨어종합학술대회</span>
-        <span class="pub-tag">채택</span>
       </div>
     </li>
     <li>
