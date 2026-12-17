@@ -52,8 +52,8 @@ Order: intro and photo, News, Publications, Awards, Education. Everything else (
 ## Links
 
 - Text links only, never buttons. In-text links keep the text color with a soft underline.
-- Paper titles are never links. Links go on their own small grey line under the authors, as lowercase text separated by
-  `/` (`paper / code / project`), and only for pages that exist.
+- Paper titles are never links. Links go in the venue column, under the venue, as small grey lowercase text separated by `/`
+  (`paper / code / project`), and only for pages that exist. They never add a line to the entry.
 
 ## Checks before merging a design change
 

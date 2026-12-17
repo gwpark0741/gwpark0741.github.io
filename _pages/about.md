@@ -56,7 +56,7 @@ My research is driven by a simple question: how can we make models genuinely und
   .pub-list > li { margin-bottom: 1.1rem; }
   .pub-venue { font-size: 0.8rem; font-weight: 600; color: var(--accent); padding-top: 0.15rem; }
   .pub-title { font-family: var(--serif); font-size: 0.92rem; line-height: 1.45; }
-  .pub-links { margin-top: 0.15rem; }
+  .pub-links { display: block; margin-top: 0.2rem; font-weight: 400; opacity: 0.7; }
   .pub-authors { margin-top: 0.2rem; }
   .pub-subhead { font-size: 0.8rem; font-weight: 600; opacity: 0.7; margin: 1.75rem 0 0.75rem; }
   .timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -69,6 +69,7 @@ My research is driven by a simple question: how can we make models genuinely und
     .about-top { flex-direction: column; }
     .about-photo { order: -1; width: 220px; height: 220px; align-self: center; }
     .rows > li { grid-template-columns: minmax(0, 1fr); }
+    .pub-links { display: inline; margin-inline-start: 0.5rem; }
   }
 </style>
 
@@ -113,11 +114,10 @@ My research is driven by a simple question: how can we make models genuinely und
       </div>
     </li>
     <li>
-      <span class="pub-venue">KCC 2026</span>
+      <div class="pub-venue">KCC 2026 <span class="pub-links"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">paper</a></span></div>
       <div>
         <div class="pub-title">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</div>
         <div class="pub-authors meta"><strong>Gwangwoong Park</strong>, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang</div>
-        <div class="pub-links meta"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">paper</a></div>
       </div>
     </li>
   </ul>
