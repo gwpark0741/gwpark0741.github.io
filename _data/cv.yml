@@ -40,6 +40,19 @@ cv:
           - "Research interests: multimodal understanding, representation learning, generative models, and vision-language-action models"
           - "Lab seminars: an overview of diffusion models, and audio-aware robot policies (MultiGen, HEAR)"
     Publications:
+      - title: "SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors"
+        authors:
+          - HaeJun Yoo
+          - Danni Shen
+          - "*Gwangwoong Park*"
+          - Doeun Jeong
+          - Insung Lee
+          - Taeyoung Jeong
+          - Myoung-Wan Koo
+          - Du-Seong Chang
+        journal: International Conference on Learning Representations (ICLR 2027), accepted
+        date: 2027
+        url: https://openreview.net/forum?id=edU3ZjQloh
       - title: Analyzing Exclusion-Query Conditioning in Audio Language Models and Improving It with Counterfactual Data Training
         authors:
           - "*Gwangwoong Park*"
