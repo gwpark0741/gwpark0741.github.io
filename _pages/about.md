@@ -32,101 +32,83 @@ My research is driven by a simple question: how can we make models genuinely und
 <img class="about-photo" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Gwangwoong Park"> <!-- 사진 교체: assets/img/prof_pic.jpg 를 덮어쓰면 됩니다 -->
 </div>
 
-<hr class="about-break">
-
 <style>
-  /* About 페이지 전용 스타일: 본문은 작고 조용하게, 포인트 색은 --about-accent 하나로 조절, 섹션마다 자기 영역을 확보 */
-  .post article { --about-accent: #111827; font-size: 0.875rem; line-height: 1.6; }
-  [data-theme="dark"] .post article { --about-accent: #e5e7eb; }
+  /* About page styles. Rules: docs/DESIGN.md (one column, serif paper titles, one accent color, text only) */
+  .post article { --accent: #1e3a8a; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; max-width: 46rem; font-size: 0.95rem; line-height: 1.6; }
+  [data-theme="dark"] .post article { --accent: #93b4f5; }
+  .post article a { color: var(--accent); }
   .about-top { display: flex; align-items: stretch; gap: 1.5rem; }
   .about-text { flex: 1; min-width: 0; }
-  .about-photo { width: 190px; flex: none; object-fit: cover; border-radius: 0.25rem; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
-  .about-break { clear: both; margin: 2.5rem 0 0.5rem; border: 0; border-top: 1px solid rgba(128, 128, 128, 0.3); }
-  .about-section { clear: both; padding-top: 2.25rem; }
-  .about-section h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.9rem; color: var(--about-accent); }
-  .about-section h2::before { content: ""; width: 0.2rem; height: 1rem; border-radius: 0.1rem; background: var(--about-accent); }
-  .about-section strong { font-weight: 400; }
-  .pub-list { margin: 0; padding-inline-start: 1.25rem; }
-  .pub-list li { padding-inline-start: 0.25rem; margin-bottom: 0.9rem; }
-  .pub-list li::marker { color: var(--about-accent); font-weight: 600; }
-  .pub-title { font-size: 0.85rem; }
-  .pub-title a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
-  .pub-subhead { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.75; margin: 1.75rem 0 0.6rem; }
-  .pub-authors { font-size: 0.75rem; opacity: 0.8; margin-top: 0.15rem; }
-  .pub-authors strong { font-weight: 400; }
-  .pub-tag { display: inline-block; min-width: 4.6rem; margin-inline-end: 0.5rem; padding: 0.25rem 0.45rem; border-radius: 0.25rem; font-size: 0.68rem; line-height: 1; text-align: center; vertical-align: 0.1em; letter-spacing: 0.02em; background: color-mix(in srgb, var(--about-accent) 65%, transparent); color: #fff; }
-  [data-theme="dark"] .pub-tag { color: #0b1220; }
-  .news-list { list-style: none; margin: 0; padding: 0; }
-  .news-list li { display: flex; gap: 1rem; margin-bottom: 0.5rem; }
-  .news-date { flex: none; width: 5.5rem; font-size: 0.75rem; opacity: 0.65; padding-top: 0.1rem; }
-  .about-section h2 a { color: inherit; text-decoration: none; }
-  .post article .news { font-size: 0.85rem; }
-  .post article .news table { margin: 0; }
-  .post article .news th { width: 5.5rem !important; padding: 0 1rem 0.5rem 0; font-size: 0.75rem; font-weight: 300; opacity: 0.65; }
-  .post article .news td { padding: 0 0 0.5rem; }
-  .post article .news a { color: inherit; text-decoration: underline; text-decoration-color: rgba(128, 128, 128, 0.5); }
+  .about-photo { width: 190px; flex: none; object-fit: cover; border-radius: 0.25rem; }
+  .about-section { clear: both; padding-top: 2.75rem; }
+  .about-section h2 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 1rem; color: var(--accent); }
+  .about-section strong { font-weight: 600; }
+  .meta { font-size: 0.8rem; opacity: 0.7; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1rem; margin-bottom: 0.6rem; }
+  .rows .meta { padding-top: 0.15rem; }
+  .pub-list > li { margin-bottom: 1.1rem; }
+  .pub-venue { font-size: 0.8rem; font-weight: 600; color: var(--accent); padding-top: 0.15rem; }
+  .pub-title { font-family: var(--serif); font-size: 1rem; line-height: 1.45; }
+  .post article .pub-title a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.15em; }
+  .pub-authors { margin-top: 0.2rem; }
+  .pub-subhead { font-size: 0.8rem; font-weight: 600; opacity: 0.7; margin: 1.75rem 0 0.75rem; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+  .timeline li { position: relative; padding-bottom: 1rem; }
+  .timeline li::before { content: ""; position: absolute; left: -1.47rem; top: 0.45rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+  .post article .social { text-align: left; margin: 0.75rem 0 0; }
+  .post article .social .contact-icons { font-size: 1.4rem; }
+  .post article .social .contact-icons a { margin: 0 0.8rem 0 0; }
   @media (max-width: 575px) {
     .about-top { flex-direction: column; }
     .about-photo { order: -1; width: 220px; height: 220px; align-self: center; }
+    .rows > li { grid-template-columns: minmax(0, 1fr); }
   }
-  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 1px solid color-mix(in srgb, var(--about-accent) 40%, transparent); }
-  .timeline li { position: relative; padding-bottom: 1rem; }
-  .timeline li::before { content: ""; position: absolute; left: -1.5rem; top: 0.5rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--about-accent); }
-  .timeline .date { font-size: 0.75rem; opacity: 0.65; }
-  .timeline .title { font-size: 0.85rem; }
-  .post article .social { text-align: left; margin: 0.75rem 0 0; }
-  .post article .social .contact-icons { font-size: 1.5rem; }
-  .post article .social .contact-icons a { margin: 0 0.8rem 0 0; }
 </style>
 
 <section class="about-section">
   <h2>News</h2>
-  <ul class="news-list">
+  <ul class="rows">
     {% for item in site.data.news %}
-    <li><span class="news-date">{{ item.date }}</span><span>{{ item.text }}</span></li>
+    <li><span class="meta">{{ item.date }}</span><span>{{ item.text }}</span></li>
     {% endfor %}
   </ul>
 </section>
 
 <section class="about-section">
-  <h2><a href="{{ '/blog/' | relative_url }}">Latest Posts</a></h2>
-  {% include latest_posts.liquid %}
-</section>
-
-<section class="about-section">
   <h2>Publications</h2>
-  <ol class="pub-list">
+  <ul class="rows pub-list">
     <li>
-      <div class="pub-title"><span class="pub-tag">ICLR 2027</span> SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors</div>
-      <div class="pub-authors">HaeJun Yoo, Danni Shen, <strong>Gwangwoong Park</strong>, Doeun Jeong, Insung Lee, Taeyoung Jeong, Myoung-Wan Koo, Du-Seong Chang</div>
+      <span class="pub-venue">ICLR 2027</span>
+      <div>
+        <div class="pub-title">SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors</div>
+        <div class="pub-authors meta">HaeJun Yoo, Danni Shen, <strong>Gwangwoong Park</strong>, Doeun Jeong, Insung Lee, Taeyoung Jeong, Myoung-Wan Koo, Du-Seong Chang</div>
+      </div>
     </li>
-  </ol>
+  </ul>
   <h3 class="pub-subhead">Domestic Conferences</h3>
-  <ol class="pub-list" start="2">
+  <ul class="rows pub-list">
     <li>
-      <div class="pub-title"><span class="pub-tag">KSC 2026</span> Analyzing Exclusion-Query Conditioning in Audio Language Models and Improving It with Counterfactual Data Training</div>
-      <div class="pub-authors"><strong>Gwangwoong Park</strong>, Doeun Jeong, Minjeong Kim, Yoonseok Oh, Youngwoo Cho, Du-Seong Chang</div>
+      <span class="pub-venue">KSC 2026</span>
+      <div>
+        <div class="pub-title">Analyzing Exclusion-Query Conditioning in Audio Language Models and Improving It with Counterfactual Data Training</div>
+        <div class="pub-authors meta"><strong>Gwangwoong Park</strong>, Doeun Jeong, Minjeong Kim, Yoonseok Oh, Youngwoo Cho, Du-Seong Chang</div>
+      </div>
     </li>
     <li>
-      <div class="pub-title"><span class="pub-tag">KSC 2026</span> Variation under Prompt Rewording in Text-Guided Audio Separation</div>
-      <div class="pub-authors">Doeun Jeong, <strong>Gwangwoong Park</strong>, Minjeong Kim, Youngwoo Cho, Yoonseok Oh, Du-Seong Chang</div>
+      <span class="pub-venue">KSC 2026</span>
+      <div>
+        <div class="pub-title">Variation under Prompt Rewording in Text-Guided Audio Separation</div>
+        <div class="pub-authors meta">Doeun Jeong, <strong>Gwangwoong Park</strong>, Minjeong Kim, Youngwoo Cho, Yoonseok Oh, Du-Seong Chang</div>
+      </div>
     </li>
     <li>
-      <div class="pub-title"><span class="pub-tag">KCC 2026</span> <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</a></div>
-      <div class="pub-authors"><strong>Gwangwoong Park</strong>, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang</div>
+      <span class="pub-venue">KCC 2026</span>
+      <div>
+        <div class="pub-title"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</a></div>
+        <div class="pub-authors meta"><strong>Gwangwoong Park</strong>, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang</div>
+      </div>
     </li>
-  </ol>
-</section>
-
-<section class="about-section">
-  <h2>Education</h2>
-  <ul class="timeline">
-    {% for item in site.data.education %}
-    <li>
-      <div class="date">{{ item.date }}</div>
-      {% for line in item.items %}<div class="title">{{ line | markdownify | remove: '<p>' | remove: '</p>' }}</div>{% endfor %}
-    </li>
-    {% endfor %}
   </ul>
 </section>
 
@@ -135,20 +117,20 @@ My research is driven by a simple question: how can we make models genuinely und
   <ul class="timeline">
     {% for item in site.data.awards %}
     <li>
-      <div class="date">{{ item.date }}</div>
-      {% for line in item.items %}<div class="title">{{ line | markdownify | remove: '<p>' | remove: '</p>' }}</div>{% endfor %}
+      <div class="meta">{{ item.date }}</div>
+      {% for line in item.items %}<div>{{ line | markdownify | remove: '<p>' | remove: '</p>' }}</div>{% endfor %}
     </li>
     {% endfor %}
   </ul>
 </section>
 
 <section class="about-section">
-  <h2>Teaching &amp; Mentoring</h2>
+  <h2>Education</h2>
   <ul class="timeline">
-    {% for item in site.data.teaching %}
+    {% for item in site.data.education %}
     <li>
-      <div class="date">{{ item.date }}</div>
-      {% for line in item.items %}<div class="title">{{ line | markdownify | remove: '<p>' | remove: '</p>' }}</div>{% endfor %}
+      <div class="meta">{{ item.date }}</div>
+      {% for line in item.items %}<div>{{ line | markdownify | remove: '<p>' | remove: '</p>' }}</div>{% endfor %}
     </li>
     {% endfor %}
   </ul>
