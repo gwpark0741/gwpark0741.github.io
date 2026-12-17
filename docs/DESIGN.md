@@ -52,7 +52,8 @@ Order: intro and photo, News, Publications, Awards, Education. Everything else (
 ## Links
 
 - Text links only, never buttons. In-text links keep the text color with a soft underline.
-- Paper titles link to the paper when a public page exists; the title keeps the text color with a subtle underline.
+- Paper titles are never links. Links go on their own small grey line under the authors, as lowercase text separated by
+  `/` (`paper / code / project`), and only for pages that exist.
 
 ## Checks before merging a design change
 
