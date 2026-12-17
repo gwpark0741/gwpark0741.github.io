@@ -54,7 +54,8 @@ My research is driven by a simple question: how can we make models genuinely und
   .pub-subhead { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.75; margin: 1.75rem 0 0.6rem; }
   .pub-authors { font-size: 0.75rem; opacity: 0.8; margin-top: 0.15rem; }
   .pub-authors strong { font-weight: 400; }
-  .pub-tag { display: inline-block; min-width: 4.6rem; margin-inline-end: 0.5rem; padding: 0.25rem 0.45rem; border-radius: 0.25rem; font-size: 0.68rem; line-height: 1; text-align: center; vertical-align: 0.1em; letter-spacing: 0.02em; background: color-mix(in srgb, var(--about-accent) 8%, transparent); color: color-mix(in srgb, var(--about-accent) 75%, transparent); }
+  .pub-tag { display: inline-block; min-width: 4.6rem; margin-inline-end: 0.5rem; padding: 0.25rem 0.45rem; border-radius: 0.25rem; font-size: 0.68rem; line-height: 1; text-align: center; vertical-align: 0.1em; letter-spacing: 0.02em; background: color-mix(in srgb, var(--about-accent) 65%, transparent); color: #fff; }
+  [data-theme="dark"] .pub-tag { color: #0b1220; }
   .news-list { list-style: none; margin: 0; padding: 0; }
   .news-list li { display: flex; gap: 1rem; margin-bottom: 0.5rem; }
   .news-date { flex: none; width: 5.5rem; font-size: 0.75rem; opacity: 0.65; padding-top: 0.1rem; }
