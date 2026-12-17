@@ -1,8 +1,7 @@
-# About 페이지 Education 타임라인 (학업·연구실·명예 단체). 위가 최신, 아래로 갈수록 과거.
+# About 페이지 Education 타임라인 (학업·명예 단체). 위가 최신, 아래로 갈수록 과거.
 # 항목 하나 = date + items(한 줄씩). 같은 학기에 여러 일이 있으면 items 에 줄을 추가하면 됩니다.
-- date: Jan 2026
-  items:
-    - Joined **NLP & ISDS Lab** as an Undergraduate Research Intern! (ongoing)
+# 연구실 인턴 같은 경력은 여기 말고 CV 의 Experience 에 둡니다.
+# 졸업하면 맨 위에 "- date: Feb 2027 / items: - B.B.A. & B.S. ... , Sogang University" 처럼 졸업 항목을 추가합니다.
 - date: Fall 2025
   items:
     - "**Presidential Award for Academic Excellence** (top 1% semester GPA)"
