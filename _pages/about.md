@@ -33,15 +33,17 @@ My research is driven by a simple question: how can we make models genuinely und
 </div>
 
 <style>
-  /* About page styles. Rules: docs/DESIGN.md (one column, serif paper titles, one accent color, text only) */
-  .post article { --accent: #1e3a8a; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; max-width: 46rem; font-size: 0.95rem; line-height: 1.6; }
-  [data-theme="dark"] .post article { --accent: #93b4f5; }
-  .post article a { color: var(--accent); }
+  /* About page styles. Rules: docs/DESIGN.md (one column, serif paper titles, black and grey only, text only) */
+  .post article { --accent: #111827; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; max-width: 46rem; font-size: 0.95rem; line-height: 1.6; }
+  [data-theme="dark"] .post article { --accent: #e5e7eb; }
+  .post article a:not(.contact-icons a) { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.15em; }
+  .post article .contact-icons a { color: inherit; }
   .about-top { display: flex; align-items: stretch; gap: 1.5rem; }
   .about-text { flex: 1; min-width: 0; }
   .about-photo { width: 190px; flex: none; object-fit: cover; border-radius: 0.25rem; }
   .about-section { clear: both; padding-top: 2.75rem; }
-  .about-section h2 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 1rem; color: var(--accent); }
+  .about-section h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 1.1rem; color: var(--accent); }
+  .about-section h2::before { content: ""; width: 0.25rem; height: 1.15rem; border-radius: 0.1rem; background: var(--accent); }
   .about-section strong { font-weight: 600; }
   .meta { font-size: 0.8rem; opacity: 0.7; }
   .rows { list-style: none; margin: 0; padding: 0; }
@@ -49,11 +51,11 @@ My research is driven by a simple question: how can we make models genuinely und
   .rows .meta { padding-top: 0.15rem; }
   .news-more summary { list-style: none; cursor: pointer; width: fit-content; font-size: 0.8rem; color: var(--accent); margin-top: 0.25rem; }
   .news-more summary::-webkit-details-marker { display: none; }
-  .news-more summary:hover { text-decoration: underline; }
+  .news-more summary { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.15em; }
   .news-more[open] summary { display: none; }
   .pub-list > li { margin-bottom: 1.1rem; }
   .pub-venue { font-size: 0.8rem; font-weight: 600; color: var(--accent); padding-top: 0.15rem; }
-  .pub-title { font-family: var(--serif); font-size: 1rem; line-height: 1.45; }
+  .pub-title { font-family: var(--serif); font-size: 0.92rem; line-height: 1.45; }
   .post article .pub-title a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.15em; }
   .pub-authors { margin-top: 0.2rem; }
   .pub-subhead { font-size: 0.8rem; font-weight: 600; opacity: 0.7; margin: 1.75rem 0 0.75rem; }
