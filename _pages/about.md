@@ -50,6 +50,7 @@ My research is driven by a simple question: how can we make models genuinely und
   .pub-list li { padding-left: 0.25rem; margin-bottom: 0.9rem; }
   .pub-list li::marker { color: var(--about-accent); font-weight: 600; }
   .pub-title { font-size: 0.85rem; }
+  .pub-title .pub-tag { display: inline-block; margin-right: 0.4rem; vertical-align: 0.1em; }
   .pub-title a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
   .pub-subhead { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.75; margin: 1.1rem 0 0.6rem; }
   .pub-authors { font-size: 0.75rem; opacity: 0.8; margin-top: 0.15rem; }
@@ -100,27 +101,23 @@ My research is driven by a simple question: how can we make models genuinely und
   <h2>Publications</h2>
   <ol class="pub-list">
     <li>
-      <div class="pub-title">SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors</div>
+      <div class="pub-title"><span class="pub-tag primary">ICLR 2027</span> SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors</div>
       <div class="pub-authors">HaeJun Yoo, Danni Shen, <strong>Gwangwoong Park</strong>, Doeun Jeong, Insung Lee, Taeyoung Jeong, Myoung-Wan Koo, Du-Seong Chang</div>
-      <div class="pub-tags"><span class="pub-tag primary">ICLR 2027</span></div>
     </li>
   </ol>
   <h3 class="pub-subhead">Domestic Conferences</h3>
   <ol class="pub-list" start="2">
     <li>
-      <div class="pub-title">Analyzing Exclusion-Query Conditioning in Audio Language Models and Improving It with Counterfactual Data Training</div>
+      <div class="pub-title"><span class="pub-tag primary">KSC 2026</span> Analyzing Exclusion-Query Conditioning in Audio Language Models and Improving It with Counterfactual Data Training</div>
       <div class="pub-authors"><strong>Gwangwoong Park</strong>, Doeun Jeong, Minjeong Kim, Yoonseok Oh, Youngwoo Cho, Du-Seong Chang</div>
-      <div class="pub-tags"><span class="pub-tag primary">KSC 2026</span></div>
     </li>
     <li>
-      <div class="pub-title">Variation under Prompt Rewording in Text-Guided Audio Separation</div>
+      <div class="pub-title"><span class="pub-tag primary">KSC 2026</span> Variation under Prompt Rewording in Text-Guided Audio Separation</div>
       <div class="pub-authors">Doeun Jeong, <strong>Gwangwoong Park</strong>, Minjeong Kim, Youngwoo Cho, Yoonseok Oh, Du-Seong Chang</div>
-      <div class="pub-tags"><span class="pub-tag primary">KSC 2026</span></div>
     </li>
     <li>
-      <div class="pub-title"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</a></div>
+      <div class="pub-title"><span class="pub-tag primary">KCC 2026</span> <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</a></div>
       <div class="pub-authors"><strong>Gwangwoong Park</strong>, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang</div>
-      <div class="pub-tags"><span class="pub-tag primary">KCC 2026</span></div>
     </li>
   </ol>
 </section>
