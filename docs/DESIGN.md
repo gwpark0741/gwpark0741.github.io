@@ -38,7 +38,7 @@ CAPD, Berkeley Townsend Center, Dartmouth).
 Order: intro and photo, News, Publications, Awards, Education. Everything else (teaching, skills, experience) lives on the CV.
 
 - Section label: small uppercase sans in the accent color, no bar or rule.
-- News: date column, then one sentence.
+- News: date column, then one sentence. Four items show; the rest sit behind "Show more". Link the project page from award news; no prize amounts in News.
 - Publications: venue in the date column (`ICLR 2027`, acronym plus year), serif title, author line below with the owner's name in
   bold. No numbers, no thumbnails, no status words ("accepted"). Domestic papers sit under a "Domestic Conferences" subhead with
   English titles.

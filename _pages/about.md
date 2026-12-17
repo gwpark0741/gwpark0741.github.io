@@ -47,6 +47,10 @@ My research is driven by a simple question: how can we make models genuinely und
   .rows { list-style: none; margin: 0; padding: 0; }
   .rows > li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1rem; margin-bottom: 0.6rem; }
   .rows .meta { padding-top: 0.15rem; }
+  .news-more summary { list-style: none; cursor: pointer; width: fit-content; font-size: 0.8rem; color: var(--accent); margin-top: 0.25rem; }
+  .news-more summary::-webkit-details-marker { display: none; }
+  .news-more summary:hover { text-decoration: underline; }
+  .news-more[open] summary { display: none; }
   .pub-list > li { margin-bottom: 1.1rem; }
   .pub-venue { font-size: 0.8rem; font-weight: 600; color: var(--accent); padding-top: 0.15rem; }
   .pub-title { font-family: var(--serif); font-size: 1rem; line-height: 1.45; }
@@ -68,11 +72,15 @@ My research is driven by a simple question: how can we make models genuinely und
 
 <section class="about-section">
   <h2>News</h2>
-  <ul class="rows">
-    {% for item in site.data.news %}
-    <li><span class="meta">{{ item.date }}</span><span>{{ item.text }}</span></li>
-    {% endfor %}
-  </ul>
+  {% capture news_rows %}{% for item in site.data.news %}<li><span class="meta">{{ item.date }}</span><span>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>{% if forloop.index == 4 %}|||{% endif %}{% endfor %}{% endcapture %}
+  {% assign news_parts = news_rows | split: '|||' %}
+  <ul class="rows">{{ news_parts[0] }}</ul>
+  {% if news_parts[1] %}
+  <details class="news-more">
+    <summary>Show more</summary>
+    <ul class="rows">{{ news_parts[1] }}</ul>
+  </details>
+  {% endif %}
 </section>
 
 <section class="about-section">
