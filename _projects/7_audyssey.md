@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Audyssey
-description: A multi-track agent that splits a video's audio into one track per sound source, generates missing sounds on request, and edits each track from a text command. Capstone Top Excellence Award (2nd place), two related KSC 2026 papers.
+description: A multi-track agent that splits a video's audio into one track per sound source, generates missing sounds on request, and edits each track from a text command. Capstone Top Excellence Award (2nd place), related ICLR 2027 and KSC 2026 papers.
 importance: 2
 img: /assets/img/projects/audyssey_tracks.jpg
 category: research
@@ -10,8 +10,9 @@ context: Capstone Design
 role: System architecture and integration, Planner/Validator, Router, integration of the in-house generation model (team of five)
 outcome:
   - Top Excellence Award (2nd place), Sogang Capstone Design Competition, Fall 2026, KRW 1M prize
+  - Related ICLR 2027 paper (SelFoley), accepted, third author
   - Two related KSC 2026 papers, both accepted
-highlight: [Capstone Top Excellence Award, KSC 2026 ×2]
+highlight: [Capstone Top Excellence Award, ICLR 2027, KSC 2026 ×2]
 stack: [Python, LangGraph, FastAPI, PyTorch, vLLM, React, TypeScript, Docker, SAM Audio, Gemini, Qwen]
 materials:
   - label: Code (GitHub)
@@ -65,7 +66,7 @@ I wrote the Planner and Validator (PRs #8, #28, #41), the Separator and Judge se
 
 ### Selective sound generation
 
-A generated track must contain only the requested sound. Our team developed an in-house generation model for this, and it serves as the Generator. Its details are unpublished (paper in preparation).
+A generated track must contain only the requested sound. Our team developed an in-house generation model for this, SelFoley, and it serves as the Generator. The paper, "[SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors](https://openreview.net/forum?id=edU3ZjQloh)", was accepted at ICLR 2027 ([project page](https://sel-foley.github.io/)). A 1.31M-parameter adapter maps the text to the condition a frozen audio-conditioned V2A model uses to pick one source, and it raised target selection from 51.33% (SelVA) to 78.76%.
 
 I connected the model to the GPU tools server, added a CLAP-based check on each generated track, and added a retry for tracks that miss the bar (PRs #23 to #25).
 

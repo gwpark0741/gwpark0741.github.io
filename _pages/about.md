@@ -98,6 +98,17 @@ My research is driven by a simple question: how can we make models genuinely und
   <h2>Publications</h2>
   <ol class="pub-list">
     <li>
+      <div class="pub-title">SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors</div>
+      <div class="pub-authors">HaeJun Yoo, Danni Shen, <strong>Gwangwoong Park</strong>, Doeun Jeong, Insung Lee, Taeyoung Jeong, Myoung-Wan Koo, Du-Seong Chang</div>
+      <div class="pub-tags">
+        <span class="pub-tag primary">ICLR 2027</span>
+        <span class="pub-tag">International Conference on Learning Representations</span>
+        <span class="pub-tag">Accepted</span>
+        <a class="pub-tag" href="https://openreview.net/forum?id=edU3ZjQloh" target="_blank" rel="noopener">OpenReview ↗</a>
+        <a class="pub-tag" href="https://sel-foley.github.io/" target="_blank" rel="noopener">Project page ↗</a>
+      </div>
+    </li>
+    <li>
       <div class="pub-title">오디오 언어모델의 제외형 질문 조건 반영 분석과 반사실적 데이터 학습을 통한 개선</div>
       <div class="pub-authors"><strong>박광웅</strong>, 정도은, 김민정, 오윤석, 조영우, 장두성</div>
       <div class="pub-tags">
