@@ -16,6 +16,8 @@ stack: [Python, LangGraph, FastAPI, PyTorch, vLLM, React, TypeScript, Docker, SA
 materials:
   - label: Code (GitHub)
     url: https://github.com/capstone-audissey-fall-2026/audyssey
+  - label: KSC 2026 paper code (GitHub)
+    url: https://github.com/gwpark0741/ksc2026-exclusion-query-alm
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
