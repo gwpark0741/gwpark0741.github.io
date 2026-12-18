@@ -22,6 +22,7 @@ CAPD, Berkeley Townsend Center, Dartmouth).
   - `0.95rem`: body, news text, timeline text.
   - `0.92rem` serif: paper titles.
   - `0.8rem`: metadata (authors, dates).
+  - `0.7rem`: paper links (`[paper] [code]`), at opacity 0.5.
   - `1.05rem` bold uppercase, `0.06em` letter-spacing, with a short bar on the left: section labels.
 - Bold (`600`) marks only the owner's name in author lists and award or honor names. Never bold and italic together.
 - Uppercase is only for section labels.
@@ -52,8 +53,8 @@ Order: intro and photo, News, Publications, Awards, Education. Everything else (
 ## Links
 
 - Text links only, never buttons. In-text links keep the text color with a soft underline.
-- Paper titles are never links. Links go in the venue column, under the venue, as small grey lowercase text separated by `/`
-  (`paper / code / project`), and only for pages that exist. They never add a line to the entry.
+- Paper titles are never links. Links go in the venue column, under the venue, as small grey lowercase text, each in brackets
+  (`[paper] [code] [project]`), and only for pages that exist. They never add a line to the entry.
 
 ## Checks before merging a design change
 

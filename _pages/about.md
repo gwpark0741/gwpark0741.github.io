@@ -56,7 +56,7 @@ My research is driven by a simple question: how can we make models genuinely und
   .pub-list > li { margin-bottom: 1.1rem; }
   .pub-venue { font-size: 0.8rem; font-weight: 600; color: var(--accent); padding-top: 0.15rem; }
   .pub-title { font-family: var(--serif); font-size: 0.92rem; line-height: 1.45; }
-  .pub-links { display: block; margin-top: 0.2rem; font-weight: 400; opacity: 0.7; }
+  .pub-links { display: block; margin-top: 0.2rem; font-size: 0.7rem; font-weight: 400; opacity: 0.5; }
   .pub-authors { margin-top: 0.2rem; }
   .pub-subhead { font-size: 0.8rem; font-weight: 600; opacity: 0.7; margin: 1.75rem 0 0.75rem; }
   .timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -100,7 +100,7 @@ My research is driven by a simple question: how can we make models genuinely und
   <h3 class="pub-subhead">Domestic Conferences</h3>
   <ul class="rows pub-list">
     <li>
-      <div class="pub-venue">KSC 2026 <span class="pub-links"><a href="https://github.com/gwpark0741/ksc2026-exclusion-query-alm" target="_blank" rel="noopener">code</a></span></div>
+      <div class="pub-venue">KSC 2026 <span class="pub-links">[<a href="https://github.com/gwpark0741/ksc2026-exclusion-query-alm" target="_blank" rel="noopener">code</a>]</span></div>
       <div>
         <div class="pub-title">Analyzing Exclusion-Query Conditioning in Audio Language Models and Improving It with Counterfactual Data Training</div>
         <div class="pub-authors meta"><strong>Gwangwoong Park</strong>, Doeun Jeong, Minjeong Kim, Yoonseok Oh, Youngwoo Cho, Du-Seong Chang</div>
@@ -114,7 +114,7 @@ My research is driven by a simple question: how can we make models genuinely und
       </div>
     </li>
     <li>
-      <div class="pub-venue">KCC 2026 <span class="pub-links"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">paper</a> <a href="https://github.com/gwpark0741/kcc2026-multitrack-metadata" target="_blank" rel="noopener">code</a></span></div>
+      <div class="pub-venue">KCC 2026 <span class="pub-links">[<a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">paper</a>] [<a href="https://github.com/gwpark0741/kcc2026-multitrack-metadata" target="_blank" rel="noopener">code</a>]</span></div>
       <div>
         <div class="pub-title">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</div>
         <div class="pub-authors meta"><strong>Gwangwoong Park</strong>, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang</div>
