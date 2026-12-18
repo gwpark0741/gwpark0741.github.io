@@ -114,7 +114,7 @@ My research is driven by a simple question: how can we make models genuinely und
       </div>
     </li>
     <li>
-      <div class="pub-venue">KCC 2026 <span class="pub-links"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">paper</a> <a href="https://github.com/gwpark0741/kcc2026-multitrack-metadata" target="_blank" rel="noopener">code</a></span></div>
+      <div class="pub-venue">KCC 2026 <span class="pub-links"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030" target="_blank" rel="noopener">paper</a> / <a href="https://github.com/gwpark0741/kcc2026-multitrack-metadata" target="_blank" rel="noopener">code</a></span></div>
       <div>
         <div class="pub-title">Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models</div>
         <div class="pub-authors meta"><strong>Gwangwoong Park</strong>, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang</div>
