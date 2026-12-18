@@ -19,6 +19,8 @@ materials:
     url: https://github.com/gwpark0741/soundpilot
   - label: KCC 2026 paper (DBpia)
     url: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030
+  - label: KCC 2026 paper code (GitHub)
+    url: https://github.com/gwpark0741/kcc2026-multitrack-metadata
   - label: AI·SW competition slides (PDF, Korean)
     url: /assets/slides/soundpilot-agent.pdf
   - label: Capstone poster (PDF, Korean)
