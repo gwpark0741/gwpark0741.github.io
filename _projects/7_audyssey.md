@@ -22,7 +22,7 @@ materials:
     group: Project
   - label: Code (GitHub)
     url: https://github.com/gwpark0741/ksc2026-exclusion-query-alm
-    group: KSC 2026 paper
+    group: Paper
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
