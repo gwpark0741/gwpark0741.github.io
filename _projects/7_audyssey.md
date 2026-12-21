@@ -6,11 +6,17 @@ importance: 2
 img: /assets/img/projects/audyssey_tracks.jpg
 category: research
 period: Fall 2026 – present
-context: Capstone Design
-role: System architecture and integration, Planner/Validator, Router, integration of the in-house generation model (team of five)
+context: Capstone Design (team of five)
+role:
+  - System architecture and integration
+  - Inference optimization and deployment automation (CI/CD)
+  - Natural-language edit router, including automated skill-description tuning
+  - In-house generation model development and integration
+  - Model and system evaluation
+  - Presentation
 outcome:
-  - Top Excellence Award (2nd place), Sogang Capstone Design Competition, Fall 2026
-  - Two related KSC 2026 papers, both accepted
+  - Capstone Top Excellence Award (2nd place)
+  - Two KSC 2026 papers (accepted)
 highlight: [Capstone Top Excellence Award, KSC 2026 ×2]
 stack: [Python, LangGraph, FastAPI, PyTorch, vLLM, React, TypeScript, Docker, SAM Audio, Gemini, Qwen]
 materials:
@@ -32,8 +38,8 @@ materials:
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
-  {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
-  {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
+  {% if page.role %}<tr><th>Role</th><td>{% if page.role.size > 1 %}<ol>{% for x in page.role %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.role.first }}{% endif %}</td></tr>{% endif %}
+  {% if page.outcome %}<tr><th>Outcome</th><td>{% if page.outcome.size > 1 %}<ol>{% for x in page.outcome %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.outcome.first }}{% endif %}</td></tr>{% endif %}
   {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 

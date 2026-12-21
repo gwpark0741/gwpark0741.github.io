@@ -6,11 +6,13 @@ importance: 7
 img: /assets/img/projects/6_distillation.jpg
 category: coursework
 period: Fall 2025
-context: AI Data Analysis, joint undergraduate–graduate course
-role: Literature survey and presentation slides (team project, no reimplementation)
+context: AI Data Analysis, joint undergraduate–graduate course (team project)
+role:
+  - Literature survey (no reimplementation)
+  - Presentation slides
 outcome:
   - A+
-stack: [Google Colab, LeNet, MNIST]
+stack: [Python, PyTorch, Google Colab]
 materials:
   - label: MNIST demo notebook (Colab)
     url: https://colab.research.google.com/drive/1zF8_eYHX8gUTp2Eqkvkb0vfVnzymraoG?usp=sharing
@@ -27,8 +29,8 @@ materials:
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
-  {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
-  {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
+  {% if page.role %}<tr><th>Role</th><td>{% if page.role.size > 1 %}<ol>{% for x in page.role %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.role.first }}{% endif %}</td></tr>{% endif %}
+  {% if page.outcome %}<tr><th>Outcome</th><td>{% if page.outcome.size > 1 %}<ol>{% for x in page.outcome %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.outcome.first }}{% endif %}</td></tr>{% endif %}
   {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 

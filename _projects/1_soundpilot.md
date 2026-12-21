@@ -6,12 +6,17 @@ importance: 1
 img: /assets/img/projects/1_soundpilot.jpg
 category: research
 period: Spring 2026
-context: Capstone Design
-role: Problem definition and pipeline design; built the web editor, the FastAPI backend, separation planning, model routing and mixing, and the TTS server (team of four)
+context: Capstone Design (team of four)
+role:
+  - Problem definition and pipeline design
+  - Source separation planning, model routing, and mixing
+  - Generative model serving
+  - System evaluation
+  - Presentation
 outcome:
-  - Gold Prize (1st place), Sogang Capstone Design Competition, June 2026
-  - Sponsor Company Award (Elice Group), AI·SW-Centered University Excellent Project Competition, as Sogang's representative
-  - KCC 2026 paper, accepted, first author
+  - Capstone Gold Prize (1st place)
+  - AI·SW competition Sponsor Company Award (Elice Group)
+  - KCC 2026 paper (first author)
 highlight: [Capstone Gold Prize, AI·SW Sponsor Award, KCC 2026]
 stack: [Python, LangChain / LangGraph, FastAPI, PyTorch, React, TypeScript, Gemini, SAM 3, HunyuanVideo-Foley, ElevenLabs]
 materials:
@@ -42,8 +47,8 @@ materials:
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
-  {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
-  {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
+  {% if page.role %}<tr><th>Role</th><td>{% if page.role.size > 1 %}<ol>{% for x in page.role %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.role.first }}{% endif %}</td></tr>{% endif %}
+  {% if page.outcome %}<tr><th>Outcome</th><td>{% if page.outcome.size > 1 %}<ol>{% for x in page.outcome %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.outcome.first }}{% endif %}</td></tr>{% endif %}
   {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 

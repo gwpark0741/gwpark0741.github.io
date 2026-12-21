@@ -6,8 +6,11 @@ importance: 5
 img: /assets/img/projects/5_posture.jpg
 category: research
 period: "2025"
-context: Parrot (Sogang University Data Science Society)
-role: Team lead (team of five); built the test environment that runs the pipeline on user videos, including occlusion handling, and the web demo
+context: Parrot, Sogang University Data Science Society (team of five)
+role:
+  - Team lead
+  - Test pipeline for user videos, with occlusion handling
+  - Presentation
 stack: [Python, MediaPipe, OpenCV, PyTorch, Hugging Face Transformers, XGBoost, scikit-learn, Streamlit, Google Colab]
 materials:
   - label: Project slides (PDF, Korean)
@@ -22,8 +25,8 @@ materials:
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
-  {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
-  {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
+  {% if page.role %}<tr><th>Role</th><td>{% if page.role.size > 1 %}<ol>{% for x in page.role %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.role.first }}{% endif %}</td></tr>{% endif %}
+  {% if page.outcome %}<tr><th>Outcome</th><td>{% if page.outcome.size > 1 %}<ol>{% for x in page.outcome %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.outcome.first }}{% endif %}</td></tr>{% endif %}
   {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 
