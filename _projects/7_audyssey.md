@@ -12,6 +12,7 @@ role:
   - Inference optimization and deployment automation (CI/CD)
   - Natural-language edit router, including automated skill-description tuning
   - In-house generation model development and integration
+  - Model and system evaluation
   - Presentation
 outcome:
   - Capstone Top Excellence Award (2nd place)
