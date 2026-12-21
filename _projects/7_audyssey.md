@@ -9,8 +9,8 @@ period: Fall 2026 – present
 context: Capstone Design (team of five)
 role:
   - System architecture and integration
-  - Inference optimization and deployment automation
-  - Text-to-edit-command router, with automated skill-description tuning
+  - Inference optimization and deployment automation (CI/CD)
+  - Natural-language edit router, including automated skill-description tuning
   - In-house generation model development and integration
   - Presentation
 outcome:

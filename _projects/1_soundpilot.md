@@ -9,8 +9,8 @@ period: Spring 2026
 context: Capstone Design (team of four)
 role:
   - Problem definition and pipeline design
-  - Separation planning, model routing, and mixing
-  - Generative model servers
+  - Source separation planning, model routing, and mixing
+  - Generative model serving
   - Presentation
 outcome:
   - Capstone Gold Prize (1st place)

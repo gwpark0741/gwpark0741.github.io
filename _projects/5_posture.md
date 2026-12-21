@@ -9,8 +9,7 @@ period: "2025"
 context: Parrot, Sogang University Data Science Society (team of five)
 role:
   - Team lead
-  - User-video test pipeline with occlusion handling
-  - Web demo
+  - Test pipeline for user videos, with occlusion handling
   - Presentation
 stack: [Python, MediaPipe, OpenCV, PyTorch, Hugging Face Transformers, XGBoost, scikit-learn, Streamlit, Google Colab]
 materials:
