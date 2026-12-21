@@ -11,6 +11,7 @@ role:
   - Problem definition and pipeline design
   - Source separation planning, model routing, and mixing
   - Generative model serving
+  - System evaluation
   - Presentation
 outcome:
   - Capstone Gold Prize (1st place)
