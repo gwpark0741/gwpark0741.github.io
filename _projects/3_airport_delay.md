@@ -11,7 +11,7 @@ role: Insight discovery and network modeling
 outcome:
   - Excellence Award
 highlight: [Excellence Award]
-stack: [Python, pandas, LightGBM, scikit-learn, Weighted PageRank]
+stack: [Python, pandas, LightGBM, scikit-learn]
 materials:
   - label: Hackathon slides (PDF, Korean)
     url: /assets/slides/airport-delay.pdf

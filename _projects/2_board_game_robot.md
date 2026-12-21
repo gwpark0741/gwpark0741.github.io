@@ -8,7 +8,7 @@ category: research
 period: Sep 2026 – present
 context: Creative Convergence Research Program (Sogang University), KRW 1.2M funding
 role: Team lead; hardware design, 3D printing, calibration, teleoperation, and the VLA training pipeline in MuJoCo. A teammate builds the Isaac Sim environment.
-stack: [SO-101, LeRobot, π0.5, MuJoCo, Docker, Isaac Sim, Isaac Lab, LeIsaac, ESP32, FSR402]
+stack: [Python, LeRobot, π0.5, MuJoCo, Isaac Sim, Isaac Lab, LeIsaac, Docker, SO-101, ESP32]
 materials:
   - label: Code (GitHub)
     url: https://github.com/team-sunota/boardgame-assist-arm
