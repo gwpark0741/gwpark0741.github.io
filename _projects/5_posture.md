@@ -11,6 +11,7 @@ role:
   - Team lead
   - User-video test pipeline with occlusion handling
   - Web demo
+  - Presentation
 stack: [Python, MediaPipe, OpenCV, PyTorch, Hugging Face Transformers, XGBoost, scikit-learn, Streamlit, Google Colab]
 materials:
   - label: Project slides (PDF, Korean)

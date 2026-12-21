@@ -9,9 +9,10 @@ period: Fall 2026 – present
 context: Capstone Design (team of five)
 role:
   - System architecture and integration
-  - Planner/Validator
-  - Router
-  - In-house generation model integration
+  - Inference optimization and deployment automation
+  - Text-to-edit-command router, with automated skill-description tuning
+  - In-house generation model development and integration
+  - Presentation
 outcome:
   - Capstone Top Excellence Award (2nd place)
   - Two KSC 2026 papers (accepted)

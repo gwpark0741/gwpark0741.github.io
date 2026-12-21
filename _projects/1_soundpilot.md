@@ -9,9 +9,9 @@ period: Spring 2026
 context: Capstone Design (team of four)
 role:
   - Problem definition and pipeline design
-  - Web editor and FastAPI backend
   - Separation planning, model routing, and mixing
-  - TTS server
+  - Generative model servers
+  - Presentation
 outcome:
   - Capstone Gold Prize (1st place)
   - AI·SW competition Sponsor Company Award (Elice Group)
