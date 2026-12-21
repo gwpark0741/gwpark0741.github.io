@@ -16,15 +16,18 @@ stack: [Python, LangGraph, FastAPI, PyTorch, vLLM, React, TypeScript, Docker, SA
 materials:
   - label: Code (GitHub)
     url: https://github.com/capstone-audissey-fall-2026/audyssey
-  - label: KSC 2026 paper code (GitHub)
-    url: https://github.com/gwpark0741/ksc2026-exclusion-query-alm
-  - label: Capstone poster (PDF, Korean)
+    group: Project
+  - label: Poster (PDF, Korean)
     url: /assets/slides/audyssey-poster.pdf
+    group: Project
+  - label: Code (GitHub)
+    url: https://github.com/gwpark0741/ksc2026-exclusion-query-alm
+    group: KSC 2026 paper
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
 
-{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
+{% assign groups = page.materials | group_by: "group" %}{% for g in groups %}<p class="project-links"><span class="links-group">{{ g.name }}</span>{% for m in g.items %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endfor %}
 
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
@@ -38,6 +41,11 @@ materials:
 
 Video-to-audio models return one mixed track, so one sound cannot be turned down or fixed on its own.
 
+<figure>
+  <img src="{{ '/assets/img/projects/audyssey_poster_limits.jpg' | relative_url }}" alt="Poster panel: limits of single-track generation and how Audyssey addresses them" style="max-width: 720px;">
+  <figcaption>From the capstone poster (Korean): single-track output of existing models compared with Audyssey's per-source tracks.</figcaption>
+</figure>
+
 ## Approach
 
 Audyssey takes a video of up to 30 seconds, separates its audio into one track per sound source, generates sounds the video lacks on request, and exports the edited video and per-track audio. A silent video gets generated sound only, without speech.
@@ -45,14 +53,7 @@ Audyssey takes a video of up to 30 seconds, separates its audio into one track p
 ### Pipeline
 
 <figure>
-  <div style="display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; align-items: center; font-size: 0.8rem;">
-    <span style="border: 1px solid; border-radius: 6px; padding: 0.2rem 0.55rem;">Video</span> →
-    <span style="border: 1px solid; border-radius: 6px; padding: 0.2rem 0.55rem;">Planner</span> →
-    <span style="border: 1px solid; border-radius: 6px; padding: 0.2rem 0.55rem;">Validator</span> →
-    <span style="border: 1px solid; border-radius: 6px; padding: 0.2rem 0.55rem;">Separator / Generator</span> →
-    <span style="border: 1px solid; border-radius: 6px; padding: 0.2rem 0.55rem;">Reviewer</span> →
-    <span style="border: 1px solid; border-radius: 6px; padding: 0.2rem 0.55rem;">Multi-track mix</span>
-  </div>
+  <img src="{{ '/assets/img/projects/audyssey_poster_arch.jpg' | relative_url }}" alt="Audyssey architecture: Planner, Validator, Separator and Generator, Reviewer, and Router">
   <figcaption>The Validator can send a plan back once, and the Reviewer can send a track back up to three times. The Router turns a text command into one of eight edit commands on the mix.</figcaption>
 </figure>
 
@@ -66,6 +67,14 @@ Audyssey takes a video of up to 30 seconds, separates its audio into one track p
 | Router    | Turns "bgm half as loud" into one of 8 edit commands, or asks back when the request is unclear or cannot be done.                                                                                     |
 
 I wrote the Planner and Validator (PRs #8, #28, #41), the Separator and Judge setup (#13, #18, #35), and the Router (#38, #39). I also built the server split, the Docker images, and the CI/CD.
+
+<figure>
+  <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+    <img src="{{ '/assets/img/projects/audyssey_poster_planner.jpg' | relative_url }}" alt="Poster card: Planner and Validator, sound detection F1 by model" style="width: 260px; max-width: 48%;">
+    <img src="{{ '/assets/img/projects/audyssey_poster_separator.jpg' | relative_url }}" alt="Poster card: Separator, separation time by video length" style="width: 260px; max-width: 48%;">
+  </div>
+  <figcaption>Poster cards for the Planner/Validator (sound detection F1 by model) and the Separator (separation time by video length).</figcaption>
+</figure>
 
 ### Selective sound generation
 
@@ -94,6 +103,11 @@ On a 9.8-second animated fight clip, the Planner proposed 5 sources and the Vali
 
 ### Router: text to edit commands
 
+<figure>
+  <img src="{{ '/assets/img/projects/audyssey_poster_router.jpg' | relative_url }}" alt="Poster card: Router F1 by stage" style="display: block; width: 260px; max-width: 48%; margin: 0 auto;">
+  <figcaption>Poster card: Router F1 (dev) by stage.</figcaption>
+</figure>
+
 | Setup                                                                                      | macro-F1 (dev) |
 | ------------------------------------------------------------------------------------------ | -------------- |
 | Keyword rules                                                                              | 0.185          |
@@ -118,8 +132,11 @@ An audio language model that checks tracks must answer "is any sound other than 
 Audyssey's Reviewer does not use this model.
 
 <figure>
-  <img src="{{ '/assets/img/projects/ksc2026_poster.jpg' | relative_url }}" alt="Presenting the exclusion-question poster at KSC 2026" style="max-width: 420px;">
-  <figcaption>Poster session at KSC 2026.</figcaption>
+  <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: flex-start;">
+    <img src="{{ '/assets/img/projects/audyssey_poster_reviewer.jpg' | relative_url }}" alt="Poster card: pair accuracy on exclusion questions before and after training" style="width: 260px; max-width: 48%;">
+    <img src="{{ '/assets/img/projects/ksc2026_poster.jpg' | relative_url }}" alt="Presenting the exclusion-question poster at KSC 2026" style="width: 336px; max-width: 48%;">
+  </div>
+  <figcaption>Left: capstone poster card for this paper (exclusion-question pair accuracy before and after training). Right: poster session at KSC 2026.</figcaption>
 </figure>
 
 ### Prompt rewording in text-guided audio separation (second author)

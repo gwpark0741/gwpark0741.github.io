@@ -85,6 +85,16 @@
   gap: 0.4rem;
   margin: 0 0 1rem;
 }
+.post article p.project-links:has(+ p.project-links) {
+  margin-bottom: 0.4rem;
+}
+.post article p.project-links .links-group {
+  min-width: 7.5rem;
+  align-self: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--global-text-color-light);
+}
 .post article p.project-links a {
   padding: 0.2rem 0.75rem;
   border: 1px solid var(--global-divider-color);
