@@ -7,7 +7,9 @@ img: /assets/img/projects/3_airport_delay.jpg
 category: research
 period: Nov 2025
 context: CAU × Sogang University Data Hackathon
-role: Insight discovery and network modeling
+role:
+  - Insight discovery
+  - Network modeling
 outcome:
   - Excellence Award
 highlight: [Excellence Award]
@@ -25,8 +27,8 @@ materials:
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
   <tr><th>Context</th><td>{{ page.context }}</td></tr>
-  {% if page.role %}<tr><th>Role</th><td>{{ page.role }}</td></tr>{% endif %}
-  {% if page.outcome %}<tr><th>Outcome</th><td>{{ page.outcome | join: "<br>" }}</td></tr>{% endif %}
+  {% if page.role %}<tr><th>Role</th><td>{% if page.role.size > 1 %}<ol>{% for x in page.role %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.role.first }}{% endif %}</td></tr>{% endif %}
+  {% if page.outcome %}<tr><th>Outcome</th><td>{% if page.outcome.size > 1 %}<ol>{% for x in page.outcome %}<li>{{ x }}</li>{% endfor %}</ol>{% else %}{{ page.outcome.first }}{% endif %}</td></tr>{% endif %}
   {% if page.stack %}<tr><th>Stack</th><td class="project-stack">{% for s in page.stack %}<span>{{ s }}</span>{% endfor %}</td></tr>{% endif %}
 </table>
 
