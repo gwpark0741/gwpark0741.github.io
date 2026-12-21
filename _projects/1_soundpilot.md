@@ -17,21 +17,27 @@ stack: [Python, LangChain / LangGraph, FastAPI, PyTorch, React, TypeScript, Gemi
 materials:
   - label: Code (GitHub)
     url: https://github.com/gwpark0741/soundpilot
-  - label: KCC 2026 paper (DBpia)
-    url: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030
-  - label: KCC 2026 paper code (GitHub)
-    url: https://github.com/gwpark0741/kcc2026-multitrack-metadata
+    group: Project
   - label: AI·SW competition slides (PDF, Korean)
     url: /assets/slides/soundpilot-agent.pdf
+    group: Project
   - label: Capstone poster (PDF, Korean)
     url: /assets/slides/soundpilot-poster.pdf
-  - label: KCC 2026 poster (PDF, Korean)
+    group: Project
+  - label: Paper (DBpia)
+    url: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030
+    group: Paper
+  - label: Code (GitHub)
+    url: https://github.com/gwpark0741/kcc2026-multitrack-metadata
+    group: Paper
+  - label: Poster (PDF, Korean)
     url: /assets/slides/kcc-poster.pdf
+    group: Paper
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
 
-{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
+{% assign groups = page.materials | group_by: "group" %}{% for g in groups %}<p class="project-links"><span class="links-group">{{ g.name }}</span>{% for m in g.items %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endfor %}
 
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
