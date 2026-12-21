@@ -14,13 +14,15 @@ stack: [Google Colab, LeNet, MNIST]
 materials:
   - label: MNIST demo notebook (Colab)
     url: https://colab.research.google.com/drive/1zF8_eYHX8gUTp2Eqkvkb0vfVnzymraoG?usp=sharing
+    group: Project
   - label: Course presentation (PDF, Korean)
     url: /assets/slides/dataset-distillation.pdf
+    group: Project
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
 
-{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
+{% assign groups = page.materials | group_by: "group" %}{% for g in groups %}<p class="project-links"><span class="links-group">{{ g.name }}</span>{% for m in g.items %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endfor %}
 
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>

@@ -12,19 +12,24 @@ stack: [SO-101, LeRobot, π0.5, MuJoCo, Docker, Isaac Sim, Isaac Lab, LeIsaac, E
 materials:
   - label: Code (GitHub)
     url: https://github.com/team-sunota/boardgame-assist-arm
+    group: Project
   - label: SO-101 parts (official repository)
     url: https://github.com/TheRobotStudio/SO-ARM100
+    group: Project
   - label: Follower print file for A1 mini (3mf)
     url: /assets/files/so101/BambuLabA1mini_Follower_SO101.3mf
+    group: Project
   - label: Leader print file for A1 mini (3mf)
     url: /assets/files/so101/BambuLabA1mini_Leader_SO101.3mf
+    group: Project
   - label: Wrist-camera gripper print file for A1 mini (3mf)
     url: /assets/files/so101/BambuLabA1mini_WristCam_Gripper_SO101.gcode.3mf
+    group: Project
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
 
-{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
+{% assign groups = page.materials | group_by: "group" %}{% for g in groups %}<p class="project-links"><span class="links-group">{{ g.name }}</span>{% for m in g.items %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endfor %}
 
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>

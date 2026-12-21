@@ -12,11 +12,12 @@ stack: [Python, MediaPipe, OpenCV, PyTorch, Hugging Face Transformers, XGBoost, 
 materials:
   - label: Project slides (PDF, Korean)
     url: /assets/slides/squat-form.pdf
+    group: Project
 ---
 
 <link rel="stylesheet" href="{{ '/assets/project-page.css' | relative_url }}">
 
-{% if page.materials %}<p class="project-links">{% for m in page.materials %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endif %}
+{% assign groups = page.materials | group_by: "group" %}{% for g in groups %}<p class="project-links"><span class="links-group">{{ g.name }}</span>{% for m in g.items %}<a href="{{ m.url | relative_url }}">{{ m.label }}</a>{% endfor %}</p>{% endfor %}
 
 <table class="project-info">
   <tr><th>Period</th><td>{{ page.period }}</td></tr>
