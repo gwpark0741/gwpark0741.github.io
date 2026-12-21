@@ -115,6 +115,11 @@ An audio language model that checks tracks must answer "is any sound other than 
 
 Audyssey's Reviewer does not use this model.
 
+<figure>
+  <img src="{{ '/assets/img/projects/ksc2026_poster.jpg' | relative_url }}" alt="Presenting the exclusion-question poster at KSC 2026" style="max-width: 420px;">
+  <figcaption>Poster session at KSC 2026.</figcaption>
+</figure>
+
 ### Prompt rewording in text-guided audio separation (second author)
 
 Text-guided separation models take a sentence describing the target sound. The paper measures how much the output changes when the same sound is described in different words, for AudioSep, CLAPSep, and SAM Audio (used by the Audyssey Separator).
